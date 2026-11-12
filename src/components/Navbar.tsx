@@ -115,9 +115,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'ministry-profile',
       label: 'Ministry Profile',
     },
+    {
+      id: 'governance-documents',
+      label: 'Governance & Legal Documents',
+    },
   ];
 
-  const isAboutActive = ['about', 'who-we-are', 'vision-mission', 'founder', 'volunteers', 'ministry-profile'].includes(currentTab);
+  const isAboutActive = ['about', 'who-we-are', 'vision-mission', 'founder', 'volunteers', 'ministry-profile', 'governance-documents'].includes(currentTab);
   const isAceHubActive = ['ace-hub', 'combat-center'].includes(currentTab);
 
   // Programmes dropdown items (core initiatives)
@@ -148,32 +152,32 @@ export const Navbar: React.FC<NavbarProps> = ({
         viewMode === 'operations'
           ? 'bg-[#0D281A] border-b border-emerald-950/80 text-white'
           : isScrolled
-          ? 'bg-[#0B251A]/95 backdrop-blur-md shadow-md py-1'
-          : 'bg-[#0B251A] py-1.5'
+          ? 'bg-[#0B251A]/95 backdrop-blur-md shadow-md py-0.5'
+          : 'bg-[#0B251A] py-0.5'
       }`}
     >
       {/* 
         Top Slim Utility Strip (Reference Design Header Top Bar)
       */}
       {viewMode === 'public' && (
-        <div className="hidden sm:block border-b border-emerald-950/70 text-[12px] text-stone-300 px-4 sm:px-8 py-1">
+        <div className="hidden sm:block border-b border-emerald-950/70 text-[11px] text-stone-300 px-4 sm:px-8 py-0.5 leading-tight">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5 text-emerald-300/90">
-                <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                <MapPin className="w-3 h-3 text-orange-400 shrink-0" />
                 <span>Wakiso District, Uganda</span>
               </span>
               <span className="flex items-center gap-1.5 text-stone-300">
-                <Mail className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                <Mail className="w-3 h-3 text-orange-400 shrink-0" />
                 <span>contact@ifhcfi.org</span>
               </span>
-              <span className="hidden lg:inline text-stone-400 font-mono text-[11px]">
+              <span className="hidden lg:inline text-stone-400 font-mono text-[10.5px]">
                 Permit: INDP0007369NB • NGO Reg: MIA/NB/2026/03/7369
               </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-stone-400 text-[11px]">Follow us:</span>
+              <span className="text-stone-400 text-[10.5px]">Follow us:</span>
               <div className="flex items-center gap-2">
                 <a
                   href="https://facebook.com"
@@ -182,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="Facebook"
                   className="text-stone-300 hover:text-orange-400 transition-colors"
                 >
-                  <Facebook className="w-3 h-3" />
+                  <Facebook className="w-2.5 h-2.5" />
                 </a>
                 <a
                   href="https://x.com"
@@ -191,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="Twitter / X"
                   className="text-stone-300 hover:text-orange-400 transition-colors"
                 >
-                  <Twitter className="w-3 h-3" />
+                  <Twitter className="w-2.5 h-2.5" />
                 </a>
                 <a
                   href="https://instagram.com"
@@ -200,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="Instagram"
                   className="text-stone-300 hover:text-orange-400 transition-colors"
                 >
-                  <Instagram className="w-3 h-3" />
+                  <Instagram className="w-2.5 h-2.5" />
                 </a>
                 <a
                   href="https://youtube.com"
@@ -209,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="YouTube"
                   className="text-stone-300 hover:text-orange-400 transition-colors"
                 >
-                  <Youtube className="w-3 h-3" />
+                  <Youtube className="w-2.5 h-2.5" />
                 </a>
                 <a
                   href="https://linkedin.com"
@@ -218,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-label="LinkedIn"
                   className="text-stone-300 hover:text-orange-400 transition-colors"
                 >
-                  <Linkedin className="w-3 h-3" />
+                  <Linkedin className="w-2.5 h-2.5" />
                 </a>
               </div>
             </div>
@@ -230,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         Main Navigation Bar:
         Vibrant Warm Orange Pill Navigation Container matching Reference Screenshot
       */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-0.5">
         <div
           className={`transition-all duration-300 ${
             viewMode === 'operations'
@@ -411,30 +415,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Impact
               </button>
 
-              {/* Fact Sheet */}
-              <button
-                onClick={() => handleNavClick('fact-sheet')}
-                className={`transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-full ${
-                  currentTab === 'fact-sheet'
-                    ? 'bg-white/25 text-white font-bold shadow-inner ring-1 ring-white/30'
-                    : 'text-white/90 hover:text-amber-200 hover:bg-white/10'
-                }`}
-              >
-                <span>Fact Sheet</span>
-              </button>
-
-              {/* Full High-Contrast Pill CTA Button for DONATE NOW */}
+              {/* Full High-Contrast Pill CTA Button for DONATE NOW - Text Only */}
               <button
                 onClick={() => handleNavClick('get-involved')}
-                className={`px-5 py-2.5 rounded-full font-bold text-xs lg:text-sm tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                className={`px-5 py-2.5 rounded-full font-bold text-xs lg:text-sm tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer active:scale-95 ${
                   currentTab === 'get-involved'
                     ? 'bg-yellow-400 text-stone-950 ring-2 ring-yellow-400 ring-offset-2 ring-offset-orange-600'
                     : 'bg-yellow-400 hover:bg-yellow-300 text-stone-950'
                 }`}
               >
-                <Heart className="w-3.5 h-3.5 fill-current text-stone-950" />
                 <span>DONATE NOW</span>
-                <ArrowRight className="w-3.5 h-3.5 text-stone-950" />
               </button>
             </nav>
           ) : (
@@ -456,19 +446,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             )}
 
-            {/* Tablet Donate Button - Visible on tablet viewports directly in the top nav bar as requested */}
+            {/* Tablet Donate Button - Visible on tablet viewports directly in the top nav bar - Text Only */}
             {viewMode === 'public' && (
               <button
                 onClick={() => handleNavClick('get-involved')}
-                className={`hidden sm:inline-flex lg:hidden px-4 py-2 rounded-full font-bold text-xs tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer items-center gap-1.5 active:scale-95 ${
+                className={`hidden sm:inline-flex lg:hidden px-4 py-2 rounded-full font-bold text-xs tracking-wider transition-all shadow-md hover:shadow-lg cursor-pointer active:scale-95 ${
                   currentTab === 'get-involved'
                     ? 'bg-yellow-400 text-stone-950 ring-2 ring-yellow-400'
                     : 'bg-yellow-400 hover:bg-yellow-300 text-stone-950'
                 }`}
               >
-                <Heart className="w-3.5 h-3.5 fill-current text-stone-950" />
                 <span>DONATE NOW</span>
-                <ArrowRight className="w-3.5 h-3.5 text-stone-950" />
               </button>
             )}
 
@@ -612,31 +600,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Impact</span>
             </button>
 
-            {/* 6. Fact Sheet */}
-            <button
-              onClick={() => handleNavClick('fact-sheet')}
-              className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer flex items-center justify-between ${
-                currentTab === 'fact-sheet'
-                  ? 'bg-orange-600 text-white font-bold shadow-xs'
-                  : 'text-stone-800 hover:bg-stone-100 hover:text-orange-600'
-              }`}
-            >
-              <span>Fact Sheet</span>
-            </button>
-
-            {/* 7. DONATE NOW CTA Button */}
+            {/* 6. DONATE NOW CTA Button - Text Only */}
             <div className="pt-2">
               <button
                 onClick={() => handleNavClick('get-involved')}
-                className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] ${
+                className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm tracking-wider transition-all cursor-pointer flex items-center justify-center shadow-sm active:scale-[0.99] ${
                   currentTab === 'get-involved'
                     ? 'bg-yellow-400 text-stone-950 ring-2 ring-yellow-500'
                     : 'bg-yellow-400 hover:bg-yellow-300 text-stone-950'
                 }`}
               >
-                <Heart className="w-4 h-4 fill-current text-stone-950" />
                 <span>DONATE NOW</span>
-                <ArrowRight className="w-4 h-4 text-stone-950" />
               </button>
             </div>
           </nav>

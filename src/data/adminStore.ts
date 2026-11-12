@@ -129,7 +129,7 @@ const INITIAL_SEED_PROGRAMMES: AdminProgramme[] = [
       '/src/assets/images/livestock_husbandry_unit_1790193113014.jpg'
     ],
     summary: 'An integrated rural transformation hub combining agriculture, laboratory services, skills training, rehabilitation, enterprise development and market access.',
-    fullDescription: `## Putting Faith in Action to Break the Chains of Poverty
+    fullDescription: `## Putting faith in action hope in harvest
 
 The IFHCFI Aid Combat Empowerment Center is an integrated rural transformation programme designed to strengthen farming, develop practical skills, support rehabilitation, create livelihoods, connect producers to markets and empower rural communities.
 

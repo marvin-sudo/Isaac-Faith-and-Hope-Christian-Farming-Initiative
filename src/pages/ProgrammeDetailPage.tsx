@@ -138,7 +138,7 @@ export const ProgrammeDetailPage: React.FC<ProgrammeDetailPageProps> = ({
   return (
     <div className="min-h-screen bg-[#FBF9F5]">
       {/* Full-width Hero Section (Not a card, edge-to-edge) */}
-      <section className="relative w-full overflow-hidden text-white bg-stone-950 py-16 sm:py-20 lg:py-24">
+      <section className="relative w-full overflow-hidden text-white bg-[#0e3523] py-8 sm:py-10 lg:py-12 border-b border-emerald-950">
         {/* Subtle Background Ambience using Programme Image */}
         {programme.image && (
           <div className="absolute inset-0 z-0 pointer-events-none">
@@ -148,11 +148,11 @@ export const ProgrammeDetailPage: React.FC<ProgrammeDetailPageProps> = ({
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center filter brightness-[0.25] contrast-[1.1] scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/85 to-stone-950/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0e3523]/95 via-[#0e3523]/85 to-[#0e3523]/70" />
           </div>
         )}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Navigation Breadcrumb & Back Action */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-stone-300 font-medium">

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
-import { HomeStatsCounter } from '../components/HomeStatsCounter';
 import { AboutShowcaseSection } from '../components/AboutShowcaseSection';
 import { TransformationJourney } from '../components/TransformationJourney';
 import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
@@ -14,10 +13,7 @@ import {
   Bird, 
   FlaskConical, 
   ArrowRight,
-  ShieldCheck,
   CheckCircle2,
-  Building2,
-  Landmark,
   BadgeCheck
 } from 'lucide-react';
 import vocationalImg from '../assets/images/vocational_skills_training_1790273232078.jpg';
@@ -53,31 +49,125 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ==================================================
           PARTNER & TRUST STRIP (Reference Design Archetype)
-          Clean horizontal supporter ribbon on pure white
+          Continuous sliding ticker of large official logos
           ================================================== */}
-      <div className="bg-white border-b border-stone-200/80 py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-500 font-semibold shrink-0">
-            <BadgeCheck className="w-4 h-4 text-emerald-600" />
+      <div className="bg-white border-b border-stone-200/80 py-8 sm:py-10 px-0 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
+          <div className="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-500 font-semibold text-center">
+            <BadgeCheck className="w-5 h-5 text-emerald-600 shrink-0" />
             <span>Institutional Registrations &amp; Alliances</span>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-6 sm:gap-10 text-xs sm:text-sm font-serif font-bold text-stone-700 opacity-80 hover:opacity-100 transition-opacity">
-            <div className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-              <Landmark className="w-4 h-4 text-orange-500" />
-              <span>Ministry of Internal Affairs</span>
+        {/* Continuous Smooth Infinite Sliding Marquee Track to the Left */}
+        <div className="relative w-full overflow-hidden group">
+          {/* Edge fade gradients for polished visual presentation */}
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 md:w-36 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 md:w-36 bg-gradient-to-l from-white to-transparent z-10" />
+
+          <div className="animate-continuous-slide-left flex items-center">
+            {/* Track A */}
+            <div className="flex items-center shrink-0">
+              {[
+                {
+                  name: 'Ministry of Internal Affairs',
+                  src: 'https://i.postimg.cc/28v815S7/images-(1).png',
+                  alt: 'Ministry of Internal Affairs Republic of Uganda',
+                },
+                {
+                  name: 'Uganda Prison Service',
+                  src: 'https://i.postimg.cc/TwHB9nCw/prison.jpg',
+                  alt: 'Uganda Prison Service',
+                },
+                {
+                  name: 'Wakiso District Local Government',
+                  src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
+                  alt: 'Wakiso District Local Government',
+                },
+                {
+                  name: 'Ministry of Internal Affairs',
+                  src: 'https://i.postimg.cc/28v815S7/images-(1).png',
+                  alt: 'Ministry of Internal Affairs Republic of Uganda',
+                },
+                {
+                  name: 'Uganda Prison Service',
+                  src: 'https://i.postimg.cc/TwHB9nCw/prison.jpg',
+                  alt: 'Uganda Prison Service',
+                },
+                {
+                  name: 'Wakiso District Local Government',
+                  src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
+                  alt: 'Wakiso District Local Government',
+                },
+              ].map((logo, idx) => (
+                <div
+                  key={`track-a-${idx}`}
+                  className="flex items-center justify-center px-8 sm:px-12 md:px-16 shrink-0"
+                  title={logo.name}
+                >
+                  <div className="h-16 sm:h-20 md:h-24 w-auto flex items-center justify-center">
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="max-h-14 sm:max-h-18 md:max-h-20 w-auto max-w-[180px] sm:max-w-[220px] object-contain transition-transform duration-300 drop-shadow-xs hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Uganda Prisons Service</span>
-            </div>
-            <div className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-              <Building2 className="w-4 h-4 text-amber-600" />
-              <span>Wakiso District LG</span>
-            </div>
-            <div className="flex items-center gap-2 hover:text-orange-600 transition-colors">
-              <Sprout className="w-4 h-4 text-teal-600" />
-              <span>NARO Agro-Ecology Alliance</span>
+
+            {/* Track B (exact duplicate for seamless -50% loop) */}
+            <div className="flex items-center shrink-0">
+              {[
+                {
+                  name: 'Ministry of Internal Affairs',
+                  src: 'https://i.postimg.cc/28v815S7/images-(1).png',
+                  alt: 'Ministry of Internal Affairs Republic of Uganda',
+                },
+                {
+                  name: 'Uganda Prison Service',
+                  src: 'https://i.postimg.cc/TwHB9nCw/prison.jpg',
+                  alt: 'Uganda Prison Service',
+                },
+                {
+                  name: 'Wakiso District Local Government',
+                  src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
+                  alt: 'Wakiso District Local Government',
+                },
+                {
+                  name: 'Ministry of Internal Affairs',
+                  src: 'https://i.postimg.cc/28v815S7/images-(1).png',
+                  alt: 'Ministry of Internal Affairs Republic of Uganda',
+                },
+                {
+                  name: 'Uganda Prison Service',
+                  src: 'https://i.postimg.cc/TwHB9nCw/prison.jpg',
+                  alt: 'Uganda Prison Service',
+                },
+                {
+                  name: 'Wakiso District Local Government',
+                  src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
+                  alt: 'Wakiso District Local Government',
+                },
+              ].map((logo, idx) => (
+                <div
+                  key={`track-b-${idx}`}
+                  className="flex items-center justify-center px-8 sm:px-12 md:px-16 shrink-0"
+                  title={logo.name}
+                >
+                  <div className="h-16 sm:h-20 md:h-24 w-auto flex items-center justify-center">
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="max-h-14 sm:max-h-18 md:max-h-20 w-auto max-w-[180px] sm:max-w-[220px] object-contain transition-transform duration-300 drop-shadow-xs hover:scale-105"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -96,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span>What We Do</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 tracking-tight">
-              A Trusted Charity Focused on Sustainable Community Dignity
+              A Trusted NGO Focused on Sustainable Community Dignity
             </h2>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
               Grounding rural Ugandan households, youth, and reformed citizens through integrated agronomic science, vocational mastery, and Christian hope.
@@ -199,13 +289,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ==================================================
-          SECTION 1.5: KEY METRICS COUNTER (Animated Figures)
-          1,000+ Youth Annually | 300+ Families Annually
-          500+ Rural Churches | 6 Partner Prison Facilities
-          ================================================== */}
-      <HomeStatsCounter onNavigate={onNavigate} />
-
-      {/* ==================================================
           SECTION 2: ABOUT US (With Cream Editorial Container & Photo Collage)
           ================================================== */}
       <AboutShowcaseSection
@@ -255,11 +338,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* Alternating Programme Showcase: Beautiful Rounded-3xl Cards matching reference */}
+          {/* Alternating Programme Editorial Rows (clean layout without boxed card fatigue) */}
           <div className="space-y-12 lg:space-y-16">
             {/* Row 1: Image Left, Explanation Right */}
-            <div className="bg-[#FAF4EB]/50 border border-stone-200/80 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 lg:gap-14 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-md">
+            <div className="border-b border-stone-200/80 pb-12 lg:pb-16 flex flex-col md:flex-row items-center gap-8 lg:gap-14">
+              <div className="w-full md:w-1/2 overflow-hidden rounded-3xl shadow-lg border border-stone-200/60">
                 <img
                   src="https://i.postimg.cc/GhC5NVNJ/Gemini-Generated-Image-8y9pg68y9pg68y9p.jpg"
                   alt="Agricultural Empowerment"
@@ -289,8 +372,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Row 2: Opposite Sides - Explanation Left, Image Right */}
-            <div className="bg-[#FAF4EB]/50 border border-stone-200/80 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row-reverse items-center gap-8 lg:gap-14 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-md">
+            <div className="border-b border-stone-200/80 pb-12 lg:pb-16 flex flex-col md:flex-row-reverse items-center gap-8 lg:gap-14">
+              <div className="w-full md:w-1/2 overflow-hidden rounded-3xl shadow-lg border border-stone-200/60">
                 <img
                   src={vocationalImg}
                   alt="Vocational Skills Development"
@@ -320,8 +403,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Row 3: Opposite Sides - Image Left, Explanation Right */}
-            <div className="bg-[#FAF4EB]/50 border border-stone-200/80 rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 lg:gap-14 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-md">
+            <div className="flex flex-col md:flex-row items-center gap-8 lg:gap-14">
+              <div className="w-full md:w-1/2 overflow-hidden rounded-3xl shadow-lg border border-stone-200/60">
                 <img
                   src={prisonImg}
                   alt="Prison Ministry & Reintegration"

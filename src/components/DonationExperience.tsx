@@ -244,9 +244,8 @@ export const DonationExperience: React.FC<DonationExperienceProps> = ({ onOpenDo
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-bold text-sm tracking-wide shadow-lg transition-transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-bold text-sm tracking-wide shadow-lg transition-transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center cursor-pointer"
               >
-                <Heart className="w-4 h-4 fill-stone-950 text-stone-950" />
                 <span>Confirm Gift Intent &amp; View Transfer Details</span>
               </button>
             </form>

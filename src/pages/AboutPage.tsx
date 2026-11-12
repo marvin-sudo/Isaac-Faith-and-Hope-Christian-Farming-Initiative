@@ -12,6 +12,7 @@ import {
 import { DevelopmentModel } from '../components/DevelopmentModel';
 import { LeadershipGovernance } from '../components/LeadershipGovernance';
 import { SpiritualFoundationSection } from '../components/SpiritualFoundationSection';
+import { GovernanceDocumentsSection } from '../components/GovernanceDocumentsSection';
 import { OFFICIAL_REGISTRATION } from '../data/organizationData';
 import heroFarmingImg from '../assets/images/hero_ugandan_farming_1790193085963.jpg';
 
@@ -24,7 +25,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
   return (
     <div className="min-h-screen bg-[#FBF9F5]">
       {/* Full-width Hero Section (Not a card, edge-to-edge) */}
-      <section className="relative w-full overflow-hidden text-white bg-stone-950 py-16 sm:py-20 lg:py-24">
+      <section className="relative w-full overflow-hidden text-white bg-[#0e3523] py-8 sm:py-10 lg:py-12 border-b border-emerald-950">
         {/* Background Image & Scrim */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -32,11 +33,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
             alt="IFHCFI agricultural stewardship and rural community in Uganda" 
             className="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.05]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/80 to-stone-950/40" />
-          <div className="absolute inset-0 bg-stone-950/20 backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e3523]/95 via-[#0e3523]/85 to-[#0e3523]/70" />
+          <div className="absolute inset-0 bg-[#0e3523]/30 backdrop-blur-[1px]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-xs text-stone-300 font-medium">
             <button 
@@ -79,11 +80,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
               </h2>
             </div>
             <span className="text-xs text-stone-500 font-medium hidden sm:inline">
-              5 In-Depth Dossiers
+              6 Official Portals &amp; Dossiers
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             <button
               onClick={() => onNavigate('who-we-are')}
               className="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all text-left flex flex-col justify-between group cursor-pointer"
@@ -119,7 +120,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
                   Vision, Mission &amp; Values
                 </h3>
                 <p className="text-[11px] text-stone-500 leading-relaxed line-clamp-2">
-                  Biblical grounding, core mission statement, and 6 organizational values.
+                  Constitutional mission, vision for transformed communities, and 5 core values.
                 </p>
               </div>
               <div className="pt-3 mt-3 border-t border-stone-100 flex items-center text-xs font-semibold text-amber-700 group-hover:translate-x-0.5 transition-transform">
@@ -193,6 +194,28 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
                 <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </div>
             </button>
+
+            <button
+              onClick={() => onNavigate('governance-documents')}
+              className="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all text-left flex flex-col justify-between group cursor-pointer"
+            >
+              <div className="space-y-2">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 group-hover:scale-105 transition-transform">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="text-xs font-mono text-orange-700 uppercase tracking-wide font-semibold">Governance</div>
+                <h3 className="font-serif font-bold text-sm text-stone-900 group-hover:text-orange-700 transition-colors">
+                  Governance &amp; Legal
+                </h3>
+                <p className="text-[11px] text-stone-500 leading-relaxed line-clamp-2">
+                  Published legal deeds, official constitution, policy registry and access requests.
+                </p>
+              </div>
+              <div className="pt-3 mt-3 border-t border-stone-100 flex items-center text-xs font-semibold text-orange-700 group-hover:translate-x-0.5 transition-transform">
+                <span>View Documents</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </div>
+            </button>
           </div>
         </div>
 
@@ -214,32 +237,32 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 font-sans text-xs">
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 border-b sm:border-b-0 sm:border-r border-stone-100 pr-4 space-y-1">
               <div className="text-stone-500 font-medium">Registration File Number</div>
               <div className="text-sm font-mono font-bold text-stone-900">{OFFICIAL_REGISTRATION.registrationFileNo}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 border-b sm:border-b-0 sm:border-r border-stone-100 pr-4 space-y-1">
               <div className="text-stone-500 font-medium">Operating Permit Number</div>
               <div className="text-sm font-mono font-bold text-stone-900">{OFFICIAL_REGISTRATION.permitNo}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 border-b sm:border-b-0 space-y-1">
               <div className="text-stone-500 font-medium">Permit Duration &amp; Date</div>
               <div className="text-sm font-bold text-stone-900">{OFFICIAL_REGISTRATION.permitDuration} from {OFFICIAL_REGISTRATION.commencementDate}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 border-b sm:border-b-0 sm:border-r border-stone-100 pr-4 space-y-1 pt-4 border-t border-stone-100">
               <div className="text-stone-500 font-medium">Approved Geographical Scope</div>
               <div className="text-sm font-bold text-stone-900">{OFFICIAL_REGISTRATION.operationalArea}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 border-b sm:border-b-0 sm:border-r border-stone-100 pr-4 space-y-1 pt-4 border-t border-stone-100">
               <div className="text-stone-500 font-medium">Headquarters &amp; Flagship Hub</div>
               <div className="text-sm font-bold text-stone-900">{OFFICIAL_REGISTRATION.flagshipLocation}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+            <div className="py-2 space-y-1 pt-4 border-t border-stone-100">
               <div className="text-stone-500 font-medium">Primary Focus Beneficiaries</div>
               <div className="text-sm font-bold text-stone-900">Smallholders, Widows, Youth &amp; Ex-Inmates</div>
             </div>
@@ -268,6 +291,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenDocModal
         {/* Leadership & Governance Council */}
         <div className="space-y-6 pt-6">
           <LeadershipGovernance />
+        </div>
+
+        {/* Official Governance & Legal Documents Controlled Access Section */}
+        <div id="governance-documents" className="pt-6">
+          <GovernanceDocumentsSection />
         </div>
       </div>
     </div>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eml-1793301488908-kl6hu",
+    "timestamp": "2026-10-29T19:18:08.908Z",
+    "to": "levidynamic43@gmail.com",
+    "subject": "Update regarding your IFHCFI Document Access Request — IFH-DOC-REQ-1474",
+    "bodyPreview": "Dear Pastor Levi Dynamic,  Thank you for your interest in the Isaac Faith and Hope Christian Farming Initiative (IFHCFI) and for submitting ...",
+    "fullBody": "Dear Pastor Levi Dynamic,\n\nThank you for your interest in the Isaac Faith and Hope Christian Farming Initiative (IFHCFI) and for submitting an access request for \"Uganda NGO Bureau Registration Certificate & Operating Permit\".\n\nAfter careful institutional review by our administration and compliance team, we are unable to approve access to this specific document at this time.\n\nPlease connect with our legal affairs secretariat for institutional vetting.\n\nIf you have questions regarding our public programs or wish to explore institutional partnership opportunities, please contact our general secretariat at info@ifhcfi.org.\n\nKind regards,\nIFHCFI Administration Team",
+    "emailType": "REQUESTER_REJECTION",
+    "status": "Delivered",
+    "retryCount": 0,
+    "lastAttempt": "2026-10-29T19:18:08.908Z"
+  },
+  {
+    "id": "eml-1793301479828-w0pk3",
+    "timestamp": "2026-10-29T19:17:59.828Z",
+    "to": "levidynamic43@gmail.com",
+    "subject": "New Document Access Request — Uganda NGO Bureau Registration Certificate & Operating Permit — IFH-DOC-REQ-1474",
+    "bodyPreview": "A new document access request has been submitted through the IFHCFI website.  Request reference: IFH-DOC-REQ-1474 Document requested: Uganda...",
+    "fullBody": "A new document access request has been submitted through the IFHCFI website.\n\nRequest reference: IFH-DOC-REQ-1474\nDocument requested: Uganda NGO Bureau Registration Certificate & Operating Permit (v1.0)\nRequester name: Pastor Levi Dynamic\nRequester email: levidynamic43@gmail.com\nOrganisation: Dynamic Global Outreach\nRequester role: Church or Faith Partner\nReason for request:\nRequesting statutory NGO bureau certificate for international partner clearance.\n\nDate submitted: Thu, 29 Oct 2026 19:17:59 GMT\nCurrent status: Pending\n\nNext action: Sign in to the IFHCFI administrator portal to review the request and approve or reject it:\nhttps://ifhcfi.org/#operations",
+    "emailType": "ADMIN_NOTIFICATION",
+    "status": "Delivered",
+    "retryCount": 0,
+    "lastAttempt": "2026-10-29T19:17:59.828Z"
+  },
+  {
+    "id": "eml-1793301430989-jaldg",
+    "timestamp": "2026-10-29T19:17:10.989Z",
+    "to": "levidynamic43@gmail.com",
+    "subject": "Your IFHCFI Document Access Request Has Been Approved",
+    "bodyPreview": "Dear Pastor Levi Dynamic,  Your request to access the following document has been approved.  Document: IFHCFI Constitution & Bylaws (2026 Ed...",
+    "fullBody": "Dear Pastor Levi Dynamic,\n\nYour request to access the following document has been approved.\n\nDocument: IFHCFI Constitution & Bylaws (2026 Edition)\nRequest reference: IFH-DOC-REQ-9715\n\nYou can securely access the document using the link below:\n\nhttp://localhost:3000/#document-access?token=3ea3ea6583c3b0e021097f049327c8774e8fe7a432df46f1e258c166957ba11c&ref=IFH-DOC-REQ-9715\n\nYour 6-digit identity verification code is: 900033\n\nSecurity notice:\nThis link is personal to the approved requester and will expire 24 hours after issuance. It is intended only for the approved recipient. Do not share it with others.\n\nIf your link expires before you can access the document, please contact IFHCFI to request assistance.\n\nKind regards,\nIFHCFI Administration Team",
+    "emailType": "REQUESTER_APPROVAL",
+    "status": "Delivered",
+    "retryCount": 0,
+    "lastAttempt": "2026-10-29T19:17:10.989Z"
+  },
+  {
+    "id": "eml-1793301418556-qf13x",
+    "timestamp": "2026-10-29T19:16:58.556Z",
+    "to": "levidynamic43@gmail.com",
+    "subject": "New Document Access Request — IFHCFI Constitution & Bylaws (2026 Edition) — IFH-DOC-REQ-9715",
+    "bodyPreview": "A new document access request has been submitted through the IFHCFI website.  Request reference: IFH-DOC-REQ-9715 Document requested: IFHCFI...",
+    "fullBody": "A new document access request has been submitted through the IFHCFI website.\n\nRequest reference: IFH-DOC-REQ-9715\nDocument requested: IFHCFI Constitution & Bylaws (2026 Edition) (v2.1)\nRequester name: Pastor Levi Dynamic\nRequester email: levidynamic43@gmail.com\nOrganisation: Dynamic Global Outreach\nRequester role: Prospective Donor / Funder\nReason for request:\nConducting comprehensive due diligence on IFHCFI agricultural transformation programs and constitutional bylaws.\n\nDate submitted: Thu, 29 Oct 2026 19:16:58 GMT\nCurrent status: Pending\n\nNext action: Sign in to the IFHCFI administrator portal to review the request and approve or reject it:\nhttps://ifhcfi.org/#operations",
+    "emailType": "ADMIN_NOTIFICATION",
+    "status": "Delivered",
+    "retryCount": 0,
+    "lastAttempt": "2026-10-29T19:16:58.556Z"
+  }
+]

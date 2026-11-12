@@ -159,64 +159,68 @@ export const HomeStatsCounter: React.FC<HomeStatsCounterProps> = ({ onNavigate }
           </div>
         </div>
 
-        {/* 4 Rounded Cards with Golden Numbers matching reference impact figures */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-2">
-          {METRICS.map((metric, idx) => {
-            const Icon = metric.icon;
-            const currentCount = counts[idx];
-            const formattedCount = currentCount.toLocaleString('en-US');
+        {/* Sleek, Unified Statistics Strip with subtle dividers (eliminating 4 redundant floating card boxes) */}
+        <div className="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xs p-6 sm:p-8 lg:p-10 shadow-2xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {METRICS.map((metric, idx) => {
+              const Icon = metric.icon;
+              const currentCount = counts[idx];
+              const formattedCount = currentCount.toLocaleString('en-US');
 
-            return (
-              <div
-                key={metric.id}
-                onClick={runCountAnimation}
-                className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-4 group cursor-pointer transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1"
-              >
-                {/* Category Header with Icon */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-stone-950 transition-all duration-300">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-mono tracking-wider uppercase text-amber-300 font-bold">
-                      {metric.category}
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono text-stone-400 font-semibold">
-                    0{idx + 1}
-                  </span>
-                </div>
-
-                {/* Prominent Golden Counter Figures */}
-                <div className="space-y-1">
-                  <div className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-serif font-extrabold text-white tracking-tight tabular-nums flex items-baseline gap-1 whitespace-nowrap">
-                    <span className="text-yellow-400 drop-shadow-xs">
-                      {formattedCount}
-                    </span>
-                    {metric.suffix && (
-                      <span className="text-yellow-400 font-sans font-bold text-3xl sm:text-4xl lg:text-4xl">
-                        {metric.suffix}
+              return (
+                <div
+                  key={metric.id}
+                  onClick={runCountAnimation}
+                  className={`flex flex-col justify-between space-y-4 group cursor-pointer transition-all duration-300 ${
+                    idx === 0 ? 'sm:pr-6 lg:pr-8' : idx === 3 ? 'pt-6 sm:pt-0 sm:pl-6 lg:pl-8' : 'py-6 sm:py-0 sm:px-6 lg:px-8'
+                  }`}
+                >
+                  {/* Category Header with Icon */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-stone-950 transition-all duration-300">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-[11px] font-mono tracking-wider uppercase text-amber-300 font-bold">
+                        {metric.category}
                       </span>
-                    )}
+                    </div>
+                    <span className="text-[11px] font-mono text-emerald-400/70 font-semibold">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-serif font-bold text-stone-100 group-hover:text-yellow-300 transition-colors">
-                    {metric.title}
-                  </h3>
-                </div>
 
-                {/* Subtitle / Context description */}
-                <p className="text-xs text-stone-300 leading-relaxed font-light">
-                  {metric.subtitle}
-                </p>
+                  {/* Prominent Golden Counter Figures */}
+                  <div className="space-y-1">
+                    <div className="text-4xl sm:text-5xl lg:text-5xl font-serif font-extrabold text-white tracking-tight tabular-nums flex items-baseline gap-1 whitespace-nowrap">
+                      <span className="text-yellow-400 drop-shadow-xs">
+                        {formattedCount}
+                      </span>
+                      {metric.suffix && (
+                        <span className="text-yellow-400 font-sans font-bold text-3xl sm:text-4xl">
+                          {metric.suffix}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-serif font-bold text-stone-100 group-hover:text-yellow-300 transition-colors">
+                      {metric.title}
+                    </h3>
+                  </div>
 
-                {/* Verification Tag */}
-                <div className="pt-3 text-[11px] font-mono text-emerald-300/80 flex items-center gap-1.5 border-t border-white/10">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span>{metric.badgeText}</span>
+                  {/* Subtitle / Context description */}
+                  <p className="text-xs text-stone-300 leading-relaxed font-light">
+                    {metric.subtitle}
+                  </p>
+
+                  {/* Verification Tag */}
+                  <div className="pt-2 text-[11px] font-mono text-emerald-300/80 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <span>{metric.badgeText}</span>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Bottom Context Pill & Quick Actions */}

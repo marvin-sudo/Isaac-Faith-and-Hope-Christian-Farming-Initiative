@@ -1,0 +1,584 @@
+# MASTER IMPLEMENTATION PROMPT: IFHCFI GOVERNANCE & LEGAL DOCUMENTS ACCESS MANAGEMENT SYSTEM
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect, and application security specialist.
+
+Modify my existing website for **Isaac Faith and Hope Christian Farming Initiative (IFHCFI)** by integrating a complete, secure, professional Governance & Legal Documents Management and Access Request System.
+
+This is an addition to an existing live website, not a new website project.
+
+Before writing code, inspect the entire existing codebase, current website structure, routes, About Us page, administrator portal, authentication system, database, storage configuration, email functionality, and existing backend.
+
+Understand how the current application works before making any modifications.
+
+## 2. NON-NEGOTIABLE PRESERVATION RULES
+
+- Preserve all existing website pages, content, images, navigation, routes, sections, design elements, and functionality.
+- Do not rebuild, replace, or redesign the entire website.
+- Do not replace or recreate the existing administrator portal.
+- Preserve all existing administrator accounts, credentials, roles, permissions, and authentication mechanisms.
+- Do not delete, overwrite, or migrate existing database records unnecessarily.
+- Do not introduce a second administrator system when the existing one can be extended.
+- Integrate the new functionality into the current architecture and design system.
+- Add the new Governance & Legal Documents section under the existing About Us page.
+- Add document management and request management features to the existing administrator portal.
+- Preserve existing functionality on desktop, tablet, and mobile devices.
+- If a proposed change could break existing functionality or require a significant architectural change, identify the issue before proceeding.
+
+The final result must feel like a natural extension of the existing IFHCFI website.
+
+## 3. PUBLIC WEBSITE: GOVERNANCE & LEGAL DOCUMENTS SECTION
+
+Add a section titled:
+
+**Governance & Legal Documents**
+
+Location: Existing About Us page.
+
+Provide a short introduction explaining that IFHCFI makes selected organisational, governance, and legal documents available for review through a controlled access process.
+
+Example introductory copy:
+
+"IFHCFI is committed to responsible governance, transparency, and accountability. Explore our organisational and governance documents below. Where access is restricted, interested donors, partners, institutions, and other authorised stakeholders may submit a request for review."
+
+The administrator must be able to manage all document titles, descriptions, and visibility. Keep the introduction editable only if this fits naturally into the existing administration architecture.
+
+### Public document cards
+
+For each published document, display:
+
+- Document title.
+- Short description.
+- Document category, such as Constitution, Governance, Registration, Policy, Annual Report, Financial Report, Partnership, or Other.
+- Publication or last-updated date, where appropriate.
+- Access status, such as "Request Access".
+- A clear, accessible "Request Document" button.
+
+The document title entered by the administrator must be the exact title displayed on the public website.
+
+Display documents in a clean, professional, responsive layout consistent with the existing IFHCFI branding.
+
+Use clear typography, balanced spacing, appropriate icons, and accessible buttons. Do not expose internal storage paths, private file URLs, internal notes, or sensitive administrative information.
+
+### Public document visibility
+
+Support these document states:
+
+1. Draft — visible only to authorised administrators.
+2. Published — visible in the public document listing.
+3. Archived — not shown publicly, but retained for authorised administrative reference.
+4. Unpublished — hidden from the public listing while retained in the system.
+
+Only Published documents should appear on the public About Us page.
+
+IMPORTANT: Publishing a document's title and description must not automatically make the underlying file publicly accessible.
+
+## 4. ADMINISTRATOR DOCUMENT MANAGEMENT
+
+Extend the existing administrator portal with a new section named:
+
+**Governance Documents**
+
+Provide an easy-to-use document management dashboard.
+
+### Add and upload a document
+
+The existing authorised administrator must be able to upload new documents using a form containing:
+
+- Document title — required.
+- Short description — required.
+- Category — required.
+- Document file — required.
+- Optional internal administrative notes.
+- Publication status: Draft, Published, or Unpublished.
+- Access policy: Request and approval required.
+- Optional document review date.
+- Optional document version or reference number.
+
+Support appropriate formats such as PDF and other document formats approved by the system administrator. Configure safe file-size limits and validate file extensions, MIME types, and file contents.
+
+Do not allow executable files or unsafe uploads.
+
+After successful upload, save the document and its metadata in the correct secure backend. Display a success message only after the server confirms the upload.
+
+### Manage existing documents
+
+Administrators must be able to:
+
+- View all uploaded documents.
+- Search documents by title.
+- Filter by category and publication status.
+- Edit document titles and descriptions.
+- Replace a document file while preserving appropriate version history.
+- Publish, unpublish, archive, and restore documents.
+- View the date each document was uploaded or last updated.
+- See the number of access requests associated with each document.
+- View pending requests for a specific document.
+- Delete a document only after a confirmation step and appropriate dependency checks.
+
+For document replacement, ensure existing access links cannot continue granting access to an outdated or replaced version.
+
+Record important administrative actions in an audit log.
+
+## 5. PUBLIC DOCUMENT ACCESS REQUEST FORM
+
+When a visitor selects a document and clicks "Request Document", open a clean request form associated with that exact document.
+
+The visitor must not be able to access the file before approval.
+
+### Required fields
+
+1. Full name.
+2. Email address.
+3. Organisation or institution — optional.
+4. Role or relationship to IFHCFI — for example, donor, prospective donor, partner, researcher, institutional representative, or other.
+5. Reason for requesting the document — required, with enough space for a meaningful explanation.
+6. Confirmation that the requester has read and agrees to the applicable privacy notice.
+
+Automatically associate the request with the selected document.
+
+Capture the submission timestamp and a unique request reference number on the server.
+
+Validate all fields on both the client and server. Apply appropriate limits to input length and reject invalid email addresses.
+
+Use rate limiting, anti-spam measures, and duplicate-request handling to prevent abuse.
+
+After successful submission, display a confirmation message similar to:
+
+"Your document access request has been submitted successfully. Our administration team will review your request and contact you at the email address provided. Submission does not guarantee approval."
+
+Do not reveal whether other people have requested the same document or expose internal request records.
+
+## 6. ADMINISTRATOR ACCESS REQUEST DASHBOARD
+
+Inside the existing administrator portal, create a section named:
+
+**Document Access Requests**
+
+Show incoming requests in a searchable, filterable table.
+
+Display these fields:
+
+- Request reference number.
+- Requester's full name.
+- Requester's email address.
+- Organisation or institution, if provided.
+- Role or relationship to IFHCFI.
+- Requested document title.
+- Reason for requesting access.
+- Submission date and time.
+- Current request status.
+- Assigned administrator, if supported by the existing system.
+
+### Request statuses
+
+Use these statuses:
+
+- Pending.
+- Under Review.
+- Approved.
+- Rejected.
+- Link Issued.
+- Expired.
+- Revoked.
+
+Allow authorised administrators to open a request and view its complete details.
+
+Provide actions to:
+
+- Mark a request as Under Review.
+- Approve a request.
+- Reject a request.
+- Record an internal decision note.
+- Issue a secure document link after approval.
+- Resend an approved access email when appropriate.
+- Revoke an issued link.
+- View the link's expiry status.
+- View the request and link audit history.
+
+Require confirmation before rejection, revocation, or other significant actions.
+
+Do not automatically approve requests. An authorised administrator must make the decision.
+
+## 7. ADMIN EMAIL NOTIFICATIONS
+
+Whenever a new document access request is submitted, send a notification email to the configured IFHCFI administrator notification address.
+
+The notification email must contain:
+
+Subject: New Document Access Request — [Document Title] — [Request Reference]
+
+Email body:
+
+A new document access request has been submitted through the IFHCFI website.
+
+Request reference: [Reference Number]
+
+Document requested: [Document Title]
+
+Requester name: [Full Name]
+
+Requester email: [Email Address]
+
+Organisation: [Organisation, if provided]
+
+Requester role: [Role]
+
+Reason for request: [Reason Provided]
+
+Date submitted: [Submission Date and Time]
+
+Current status: Pending
+
+Next action: Sign in to the IFHCFI administrator portal to review the request and approve or reject it.
+
+Include a secure link to the relevant request inside the authenticated administrator portal.
+
+The email must never include the private document attachment, a public file URL, an administrator password, a secret key, or an unapproved download link.
+
+### Email configuration
+
+Inspect the existing project's email capabilities before choosing an implementation.
+
+If a secure email service is already configured, reuse it.
+
+Otherwise, implement a suitable transactional email provider through server-side code and protected environment variables.
+
+Never place email-provider API keys, SMTP passwords, or other secrets in client-side code.
+
+Make the administrator notification address configurable through a secure settings mechanism. Do not hardcode an invented email address.
+
+If email delivery fails, preserve the request in the database, record the failure, and provide an appropriate retry mechanism. Do not lose the request because an email could not be delivered.
+
+Prevent duplicate notification emails caused by retries where practical.
+
+## 8. ADMIN APPROVAL AND REQUESTER EMAIL
+
+When an authorised administrator approves a request, allow the administrator to issue a secure download link for that specific requester and document.
+
+Before issuing the link, verify that:
+
+- The request exists.
+- The request has been approved.
+- The requested document still exists and is available.
+- The requester email address is valid.
+- The administrator has permission to issue access.
+- No applicable revocation or policy restriction prevents issuance.
+
+The administrator must be able to review the recipient email and confirm the issuance action.
+
+After successful issuance, send the requester an email containing:
+
+Subject: Your IFHCFI Document Access Request Has Been Approved
+
+Email body:
+
+Dear [Requester Name],
+
+Your request to access the following document has been approved.
+
+Document: [Document Title]
+
+Request reference: [Request Reference]
+
+You can securely access the document using the link below:
+
+[Secure Download Link]
+
+Security notice:
+This link is personal to the approved requester and will expire 24 hours after issuance. It is intended only for the approved recipient. Do not share it with others.
+
+If your link expires before you can access the document, please contact IFHCFI to request assistance.
+
+Kind regards,
+IFHCFI Administration Team
+
+Only send this email after the server confirms that the secure access link has been created successfully.
+
+If email delivery fails, retain the approval and link status safely, report the failure to the administrator, and allow an authorised retry without creating uncontrolled duplicate links.
+
+### Rejection email
+
+If an administrator rejects a request, allow the administrator to send a polite notification to the requester.
+
+Do not disclose internal deliberations or confidential administrative notes.
+
+## 9. SECURE DOCUMENT DELIVERY — CRITICAL REQUIREMENT
+
+Implement the access mechanism on the server, not merely through frontend buttons or hidden URLs.
+
+### Private file storage
+
+Store uploaded documents in private storage. Never put restricted documents in a publicly accessible directory or public bucket.
+
+The public website must not receive permanent direct URLs to private files.
+
+Do not expose storage paths or unrestricted file identifiers to unauthorised visitors.
+
+### Individualised access links
+
+For every approved request, generate a cryptographically secure, unpredictable access token using a trusted server-side cryptographic library.
+
+Store only a secure hash of the token where practical, together with the associated request, document, approved email address, creation timestamp, expiration timestamp, revocation status, and usage information.
+
+The raw token must not be exposed through administrative listings or logs.
+
+Bind each issued link to:
+
+- One specific request.
+- One specific document and version.
+- One approved requester.
+- One expiry time.
+- One revocation state.
+
+Set the expiry to exactly 24 hours after successful issuance, using server-side time.
+
+### Requester identity verification
+
+Do not treat possession of a URL alone as sufficient proof of identity.
+
+Before granting access, require an appropriate verification step tied to the approved requester's email, such as a one-time email verification code or a secure, expiring email verification flow.
+
+Use server-side verification and rate limiting.
+
+Do not allow a different email address to claim access to the approved request.
+
+### Link access and expiry
+
+When a recipient opens the link:
+
+1. Validate the token on the server.
+2. Confirm the token has not expired.
+3. Confirm the link has not been revoked.
+4. Confirm the document and approved version remain available.
+5. Verify the requester's identity as required.
+6. Confirm the requester is authorised to access that exact document.
+7. Stream the file or generate a short-lived download response only after all checks succeed.
+
+Reject expired, invalid, revoked, or unauthorised requests with a clear, non-revealing message.
+
+Do not allow the visitor to modify a document ID or request ID in the URL to access a different document.
+
+Do not rely solely on client-side checks, local storage, hidden UI elements, or JavaScript flags for security.
+
+### One-time access versus 24-hour access
+
+The default policy should allow the approved requester to access the document during the 24-hour validity period, subject to identity verification and revocation.
+
+Where technically feasible, offer an administrator-configurable one-time-download option for especially sensitive documents. Do not enable it by default if it would unnecessarily prevent legitimate retry after a failed download.
+
+### Preventing link sharing
+
+Use email identity verification, token binding, short-lived sessions, rate limiting, and server-side authorisation.
+
+Do not claim that a URL is impossible to share or that a downloaded file cannot be copied. Instead, ensure forwarding the link alone does not grant another person access.
+
+Avoid third-party analytics or tracking services that could expose private access tokens.
+
+Use HTTPS in production. Apply suitable security headers and prevent access tokens from appearing in analytics, application logs, referrer headers, or error messages.
+
+### Revocation
+
+Allow authorised administrators to revoke a link immediately.
+
+After revocation, all subsequent access attempts must fail even if the original 24-hour period has not ended.
+
+If the document is unpublished, archived, deleted, or replaced, ensure the system applies the configured access policy and does not continue serving an obsolete version through an old link.
+
+### Downloads and realistic limitations
+
+Once a recipient has downloaded a document, the system cannot guarantee that the recipient will not copy, photograph, or redistribute it.
+
+For particularly sensitive documents, consider a watermarked copy containing the request reference or approved recipient's email address, where legally and operationally appropriate.
+
+Never alter an original document without retaining it safely and clearly distinguishing any watermarked distribution copy from the original.
+
+## 10. DATA MODEL AND AUDIT LOGGING
+
+Design a database structure that fits the existing backend. Avoid introducing unnecessary duplicate collections or tables.
+
+The implementation should support records equivalent to:
+
+### Documents
+
+- ID.
+- Title.
+- Description.
+- Category.
+- Private storage reference.
+- MIME type and file size.
+- Version number.
+- Publication status.
+- Access policy.
+- Created by.
+- Created timestamp.
+- Last updated timestamp.
+- Archived timestamp, if applicable.
+
+### Access requests
+
+- ID.
+- Unique request reference.
+- Document ID and requested version.
+- Requester name.
+- Requester email.
+- Organisation.
+- Role.
+- Reason for request.
+- Submission timestamp.
+- Request status.
+- Reviewer ID.
+- Decision timestamp.
+- Internal decision note.
+- Notification delivery status.
+
+### Access grants
+
+- ID.
+- Request ID.
+- Document ID and approved version.
+- Token hash or equivalent secure credential reference.
+- Approved recipient identity.
+- Issued timestamp.
+- Expiry timestamp.
+- Revocation timestamp and reason, if applicable.
+- Relevant access and usage events.
+
+### Audit events
+
+Record important actions, including:
+
+- Document uploads and replacements.
+- Changes to publication status.
+- Request submissions.
+- Approval and rejection decisions.
+- Link issuance and revocation.
+- Download authorisation attempts.
+- Email notification outcomes.
+- Administrative changes to document-access settings.
+
+Audit logs must not contain raw access tokens, passwords, secret keys, or unnecessary personal information.
+
+Restrict audit log access to authorised administrators and protect the records from unauthorised modification.
+
+## 11. SECURITY AND PRIVACY REQUIREMENTS
+
+Apply least-privilege access control throughout the system.
+
+- Public visitors can see only published document metadata and submit access requests.
+- Public visitors cannot read private document files, administrator records, other requesters' personal information, internal notes, or audit logs.
+- Only authenticated, authorised administrators can manage documents and review requests.
+- Only authorised administrators can approve or reject requests and issue or revoke links.
+- Enforce permissions on the server and in applicable database and storage security rules.
+- Validate and sanitise user inputs.
+- Protect against cross-site scripting, injection, cross-site request forgery where relevant, insecure direct object references, and abuse of email functionality.
+- Use secure session handling and appropriate rate limits.
+- Protect personal information and explain its use in a suitable privacy notice.
+- Collect only information needed to evaluate and process document requests.
+- Apply a sensible retention policy for rejected requests, expired grants, and audit records.
+- Ensure private files cannot be accessed through guessed URLs or predictable filenames.
+
+Do not rely on the frontend as the security boundary.
+
+## 12. ADMINISTRATOR DASHBOARD EXPERIENCE
+
+Integrate the new tools into the existing administrator portal.
+
+Use the existing authentication and visual design.
+
+Add clear navigation items for:
+
+- Governance Documents.
+- Document Access Requests.
+- Access Link Management, if a separate page is useful.
+- Document Access Audit Log, subject to administrator permissions.
+
+The dashboard should display useful summary metrics, such as:
+
+- Total published documents.
+- Total documents.
+- Pending requests.
+- Requests under review.
+- Approved requests.
+- Active access links.
+- Expired or revoked links.
+
+Use searchable tables, useful filters, pagination where needed, readable request details, loading indicators, success and error states, and confirmation dialogs.
+
+Make all functionality responsive and accessible.
+
+## 13. BACKEND AND EMAIL ARCHITECTURE
+
+First inspect and reuse the project's existing backend, database, storage provider, authentication system, and email service.
+
+Do not automatically introduce Firebase or another platform if the existing system already has a suitable backend.
+
+If a backend is missing or inadequate, explain the gap and propose the smallest safe addition.
+
+If Firebase is already used or is the approved choice, configure private file storage, database rules, administrator authentication, and server-side functions or endpoints as appropriate.
+
+All sensitive actions—including approval, token creation, token validation, revocation, and private file delivery—must be enforced server-side.
+
+Use server-only secrets and environment variables for email services and signing or encryption credentials. Do not expose these secrets in frontend code.
+
+Use reliable database transactions or equivalent safeguards where necessary to prevent race conditions, duplicate access grants, or inconsistent request states.
+
+## 14. REQUIRED TESTS BEFORE COMPLETION
+
+Create and run tests for the following cases:
+
+1. An administrator can upload and publish a document.
+2. A published document appears in the About Us Governance & Legal Documents section.
+3. A draft or unpublished document is not visible publicly.
+4. A visitor can submit a request with valid information.
+5. The request appears in the existing administrator portal.
+6. The administrator notification email is triggered and contains the required information.
+7. A pending request cannot download the document.
+8. An administrator can approve a request.
+9. The approved requester receives the correct email.
+10. A valid link works only for the approved document and recipient.
+11. Forwarding the link to an unverified or different email address does not grant access.
+12. An expired link fails after 24 hours.
+13. A revoked link fails immediately.
+14. An old link does not grant access to a replaced document version.
+15. Invalid, guessed, altered, or reused tokens cannot bypass authorisation.
+16. Email delivery failure does not erase the request or create an unapproved link.
+17. Public users cannot access the admin portal or private files.
+18. Existing administrator login and all unrelated website features continue to work.
+19. Existing website pages and content remain unchanged except for the explicitly requested addition.
+20. The feature works on desktop, tablet, and mobile.
+
+Test unauthorised access attempts directly against the backend, not just through the UI.
+
+Do not declare the feature secure merely because the pages render correctly.
+
+## 15. IMPLEMENTATION AND DELIVERY INSTRUCTIONS
+
+Work in the existing project.
+
+First inspect the current application and report briefly what backend, storage, authentication, and email functionality already exists.
+
+Then implement the complete feature using the smallest safe set of changes.
+
+Do not stop at a visual mock-up. Implement the actual database operations, private file storage, request workflow, email integration, authorisation checks, expiry logic, revocation, and audit logging.
+
+Do not invent administrator email addresses, credentials, project IDs, or existing backend configuration.
+
+If a required provider or secret is missing, build the integration cleanly, identify the exact configuration needed, and explain how to complete it without exposing credentials.
+
+Preserve existing records and administrator access.
+
+After implementation:
+
+- Run the available build and tests.
+- Fix compilation errors and runtime errors.
+- Review the database and storage security rules.
+- Verify that private files are inaccessible without authorisation.
+- Verify email delivery using a safe test configuration.
+- Report any tests that could not be completed.
+- List the environment variables and provider settings that still require configuration.
+- Explain any deployment steps or service costs that may apply.
+- Provide a concise summary of files changed and how the administrator will use the new feature.
+
+**FINAL ACCEPTANCE CONDITION:** The feature is complete only when the existing IFHCFI website can display published document listings, collect access requests, notify administrators by email, allow administrators to approve or reject requests, and issue revocable, recipient-verified download access that expires after 24 hours—without breaking the existing website or administrator portal.

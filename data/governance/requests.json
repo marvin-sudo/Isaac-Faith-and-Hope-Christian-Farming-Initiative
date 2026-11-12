@@ -1,0 +1,39 @@
+[
+  {
+    "id": "req-1793301479827-1474",
+    "referenceNumber": "IFH-DOC-REQ-1474",
+    "documentId": "gov-doc-002",
+    "documentTitle": "Uganda NGO Bureau Registration Certificate & Operating Permit",
+    "documentVersion": "1.0",
+    "requesterName": "Pastor Levi Dynamic",
+    "requesterEmail": "levidynamic43@gmail.com",
+    "organization": "Dynamic Global Outreach",
+    "role": "Church or Faith Partner",
+    "reason": "Requesting statutory NGO bureau certificate for international partner clearance.",
+    "agreedToPrivacy": true,
+    "submissionTimestamp": "2026-10-29T19:17:59.827Z",
+    "status": "Rejected",
+    "notificationDeliveryStatus": "Delivered",
+    "decisionTimestamp": "2026-10-29T19:18:08.908Z",
+    "reviewerId": "Mukaga Titus Joshua (Country Coordinator)",
+    "internalDecisionNote": "Please connect with our legal affairs secretariat for institutional vetting."
+  },
+  {
+    "id": "req-1793301418555-9715",
+    "referenceNumber": "IFH-DOC-REQ-9715",
+    "documentId": "gov-doc-001",
+    "documentTitle": "IFHCFI Constitution & Bylaws (2026 Edition)",
+    "documentVersion": "2.1",
+    "requesterName": "Pastor Levi Dynamic",
+    "requesterEmail": "levidynamic43@gmail.com",
+    "organization": "Dynamic Global Outreach",
+    "role": "Prospective Donor / Funder",
+    "reason": "Conducting comprehensive due diligence on IFHCFI agricultural transformation programs and constitutional bylaws.",
+    "agreedToPrivacy": true,
+    "submissionTimestamp": "2026-10-29T19:16:58.555Z",
+    "status": "Revoked",
+    "notificationDeliveryStatus": "Delivered",
+    "decisionTimestamp": "2026-10-29T19:17:10.988Z",
+    "reviewerId": "Mukaga Titus Joshua (Country Coordinator)"
+  }
+]

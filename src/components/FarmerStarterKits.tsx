@@ -247,7 +247,7 @@ export const FarmerStarterKits: React.FC<FarmerStarterKitsProps> = ({
                   {activeKit.components.map((c, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-800"
+                      className="flex items-start gap-2.5 py-1.5 text-xs sm:text-sm text-stone-800"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>{c}</span>

@@ -15,7 +15,8 @@ import {
   ExternalLink,
   Users,
   Sprout,
-  DollarSign
+  DollarSign,
+  Lock
 } from 'lucide-react';
 import {
   AdminProgramme,
@@ -379,8 +380,22 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = ({
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-semibold">
               <button
-                onClick={onOpenCreateProgramme}
+                onClick={() => onNavigateModule('governance-docs')}
                 className="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#164E33] border border-emerald-200 transition-colors cursor-pointer text-left flex items-center justify-between"
+              >
+                <span>Governance Docs</span>
+                <ShieldCheck className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => onNavigateModule('document-requests')}
+                className="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors cursor-pointer text-left flex items-center justify-between"
+              >
+                <span>Access Requests</span>
+                <Lock className="w-3.5 h-3.5 text-amber-700" />
+              </button>
+              <button
+                onClick={onOpenCreateProgramme}
+                className="p-3 rounded-xl bg-stone-50 hover:bg-stone-100 text-stone-800 border border-stone-200 transition-colors cursor-pointer text-left flex items-center justify-between"
               >
                 <span>Add New Programme</span>
                 <Plus className="w-3.5 h-3.5" />

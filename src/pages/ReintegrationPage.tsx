@@ -21,7 +21,7 @@ export const ReintegrationPage: React.FC<ReintegrationPageProps> = ({
   return (
     <div className="min-h-screen bg-[#FBF9F5]">
       {/* Full-width Hero Section (Not a card, edge-to-edge) */}
-      <section className="relative w-full overflow-hidden text-white bg-stone-950 py-16 sm:py-20 lg:py-24">
+      <section className="relative w-full overflow-hidden text-white bg-[#0e3523] py-8 sm:py-10 lg:py-12 border-b border-emerald-950">
         {/* Background Image & Scrim */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -29,11 +29,11 @@ export const ReintegrationPage: React.FC<ReintegrationPageProps> = ({
             alt="Prison rehabilitation, restorative justice and community re-entry in Uganda" 
             className="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.05]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/80 to-stone-950/40" />
-          <div className="absolute inset-0 bg-stone-950/20 backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e3523]/95 via-[#0e3523]/85 to-[#0e3523]/70" />
+          <div className="absolute inset-0 bg-[#0e3523]/30 backdrop-blur-[1px]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-xs text-stone-300 font-medium">
             <button 

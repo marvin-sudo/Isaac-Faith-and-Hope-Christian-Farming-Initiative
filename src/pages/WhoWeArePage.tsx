@@ -1,29 +1,21 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
-  ShieldCheck, 
   ChevronRight, 
   Heart, 
-  MapPin, 
-  Building2, 
-  Copy, 
-  Check, 
   BookOpen, 
   Wheat, 
   Scale, 
   Users, 
   Cross, 
   Clock, 
-  Send, 
   HelpCircle, 
-  Eye, 
-  EyeOff, 
   Lock, 
   Sparkles, 
   Compass, 
   CheckCircle2, 
   HandHeart 
 } from 'lucide-react';
-import { logAdminActivity } from '../data/adminStore';
+import { OFFICIAL_MISSION } from '../data/organizationData';
 
 // Authentic imagery imports
 import heroFarmingImg from '../assets/images/hero_ugandan_farming_1790193085963.jpg';
@@ -39,48 +31,6 @@ interface WhoWeArePageProps {
 }
 
 export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDocModal }) => {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [showBankDetails, setShowBankDetails] = useState<boolean>(false);
-
-  // Working enquiry form state
-  const [enquiryName, setEnquiryName] = useState('');
-  const [enquiryEmail, setEnquiryEmail] = useState('');
-  const [enquiryTopic, setEnquiryTopic] = useState('general');
-  const [enquiryMessage, setEnquiryMessage] = useState('');
-  const [enquirySubmitted, setEnquirySubmitted] = useState(false);
-
-  const handleCopy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2500);
-  };
-
-  const handleEnquirySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!enquiryName || !enquiryEmail || !enquiryMessage) return;
-
-    logAdminActivity(
-      'Who We Are Enquiry Received',
-      'message',
-      `Enquiry from ${enquiryName} (${enquiryEmail}) regarding ${enquiryTopic}: "${enquiryMessage.substring(0, 100)}..."`,
-      'Public Visitor'
-    );
-
-    setEnquirySubmitted(true);
-    setTimeout(() => {
-      setEnquiryName('');
-      setEnquiryEmail('');
-      setEnquiryMessage('');
-      setEnquirySubmitted(false);
-    }, 4500);
-  };
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   // Eight Groups Defined by Brief
   const eightGroups = [
@@ -151,18 +101,18 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
           Primary CTA: "Discover Our Mission" -> #our-mission
           Secondary CTA: "Our Programmes" -> #our-programmes
           ========================================================================= */}
-      <section className="relative w-full overflow-hidden text-white bg-stone-950 py-10 sm:py-14 lg:py-16">
+      <section className="relative w-full overflow-hidden text-white bg-[#0e3523] py-8 sm:py-10 lg:py-12 border-b border-emerald-950">
         <div className="absolute inset-0 z-0">
           <img 
             src={heroFarmingImg} 
             alt="Agricultural cultivation and community empowerment in rural Uganda" 
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-[1.12]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/85 to-stone-950/50" />
-          <div className="absolute inset-0 bg-[#0D281A]/40 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e3523]/95 via-[#0e3523]/85 to-[#0e3523]/70" />
+          <div className="absolute inset-0 bg-[#0e3523]/30" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-300 font-medium">
             <button 
@@ -442,6 +392,102 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
               * The historical and biblical accounts of Isaac and Joseph serve as theological inspiration for the ministry’s vision, rather than historical claims of institutional continuity.
             </div>
           </div>
+
+          {/* =========================================================================
+              THE APOSTOLIC FELLOWSHIP IN ACTS: RADICAL GENEROSITY & COMMUNITY CARE
+              Quoting Acts 2:44–45 and Acts 4:32, 34–35, complementing the Isaac & Joseph concept
+              ========================================================================= */}
+          <div className="bg-gradient-to-br from-[#FEFBF6] via-white to-[#F5FBF7] rounded-3xl p-8 sm:p-12 border border-stone-200/90 shadow-sm space-y-8">
+            <div className="space-y-3 max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-800 font-bold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/60">
+                <HandHeart className="w-4 h-4 text-emerald-700" />
+                <span>The Apostolic Model of Equal Sharing · Acts 2 &amp; Acts 4</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight text-balance">
+                Complementing Isaac’s Harvest and Joseph’s Prison with the Fellowship of Acts
+              </h3>
+              <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
+                While Isaac teaches us the discipline of farming cultivation and Joseph shows God’s faithfulness within confinement, the Early Church in the Book of Acts demonstrates how a transformed community lives: by holding possessions loosely, selling goods, and sharing resources so that no soul is abandoned to poverty.
+              </p>
+            </div>
+
+            {/* Verbatim Acts Scripture Quote Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-emerald-800 font-bold">
+                  <span>ACTS 2:44–45</span>
+                  <BookOpen className="w-4 h-4 text-emerald-700" />
+                </div>
+                <blockquote className="font-serif italic text-sm sm:text-base text-stone-800 leading-relaxed border-l-2 border-emerald-600 pl-3">
+                  “All who believed were together and had all things in common. And they were selling their possessions and belongings and distributing the proceeds to all, as any had need.”
+                </blockquote>
+                <div className="text-[11px] text-stone-500 font-medium">
+                  The foundational mark of Spirit-filled faith: communal solidarity and selfless distribution.
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-amber-800 font-bold">
+                  <span>ACTS 4:32, 34–35</span>
+                  <BookOpen className="w-4 h-4 text-amber-700" />
+                </div>
+                <blockquote className="font-serif italic text-sm sm:text-base text-stone-800 leading-relaxed border-l-2 border-amber-600 pl-3">
+                  “Now the full number of those who believed were of one heart and soul, and no one said that any of the things that belonged to him was his own, but they had everything in common... There was not a needy person among them, for as many as were owners of lands or houses sold them and brought the proceeds of what was sold... and it was distributed to each as any had need.”
+                </blockquote>
+                <div className="text-[11px] text-stone-500 font-medium">
+                  A society without poverty: radical economic inclusion under the love and grace of Christ.
+                </div>
+              </div>
+            </div>
+
+            {/* Three-Pillar Complementary Framework: Isaac, Joseph & Acts */}
+            <div className="pt-2">
+              <div className="text-xs uppercase font-sans tracking-widest text-stone-500 font-bold mb-4">
+                The Threefold Biblical Harmony of IFHCFI ACE Hub
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="p-5 rounded-2xl bg-white border border-emerald-100/90 space-y-2 shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center font-bold">
+                    <Wheat className="w-4 h-4 text-emerald-700" />
+                  </div>
+                  <h4 className="font-serif font-bold text-sm text-stone-900">
+                    1. The Hand of Isaac: Production
+                  </h4>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    <strong>Genesis 26:12 — Sowing in Hard Ground:</strong> God honors sweat, agronomic science, and faithful cultivation. Isaac reminds us that God blesses practical labor to reap a hundredfold even in seasons of drought.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white border border-amber-100/90 space-y-2 shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center font-bold">
+                    <Scale className="w-4 h-4 text-amber-700" />
+                  </div>
+                  <h4 className="font-serif font-bold text-sm text-stone-900">
+                    2. The Heart of Joseph: Restoration
+                  </h4>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    <strong>Genesis 39 &amp; 41 — From Dungeon to Deliverer:</strong> Incarceration is not beyond God's redemption. Joseph was prepared through suffering to steward storehouses of grain and extend grace to his brethren.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-white border border-orange-100/90 space-y-2 shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-800 flex items-center justify-center font-bold">
+                    <HandHeart className="w-4 h-4 text-orange-700" />
+                  </div>
+                  <h4 className="font-serif font-bold text-sm text-stone-900">
+                    3. The Love of Acts: Equal Sharing
+                  </h4>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    <strong>Acts 2 &amp; 4 — Selling &amp; Distributing to All:</strong> Production without sharing becomes greed; preservation without compassion becomes hoarding. Acts crowns Isaac and Joseph by ensuring the harvest is shared so that no one in our community remains in poverty.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-emerald-900/5 border border-emerald-800/15 text-xs text-stone-700 leading-relaxed">
+              <strong className="text-emerald-950">How We Practice This Today:</strong> At the ACE Hub, we do not operate as a commercial agribusiness. When we multiply certified seeds and seedlings like Isaac, and build food storehouses and prison rehabilitation like Joseph, we follow the Acts church by distributing agricultural starter kits, tools, training, and livestock starter packs directly to the poorest families, widows, and ex-prisoners, breaking recidivism through equal economic empowerment.
+            </div>
+          </div>
         </section>
 
         {/* =========================================================================
@@ -463,15 +509,15 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
           </div>
 
           {/* Scripture Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Luke 4:18-19 Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4 flex flex-col justify-between">
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-emerald-800 text-xs font-mono font-bold">
                   <span>LUKE 4:18–19</span>
                   <BookOpen className="w-4 h-4 text-emerald-700" />
                 </div>
-                <blockquote className="font-serif italic text-base sm:text-lg text-stone-900 leading-relaxed">
+                <blockquote className="font-serif italic text-sm sm:text-base text-stone-900 leading-relaxed">
                   “The Spirit of the Lord is on me, because he has anointed me to proclaim good news to the poor. He has sent me to proclaim freedom for the prisoners and recovery of sight for the blind, to set the oppressed free, to proclaim the year of the Lord’s favor.”
                 </blockquote>
               </div>
@@ -481,18 +527,34 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
             </div>
 
             {/* Isaiah 61:1 Card */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4 flex flex-col justify-between">
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-emerald-800 text-xs font-mono font-bold">
                   <span>ISAIAH 61:1</span>
                   <BookOpen className="w-4 h-4 text-emerald-700" />
                 </div>
-                <blockquote className="font-serif italic text-base sm:text-lg text-stone-900 leading-relaxed">
+                <blockquote className="font-serif italic text-sm sm:text-base text-stone-900 leading-relaxed">
                   “The Spirit of the Sovereign LORD is on me, because the LORD has anointed me to proclaim good news to the poor. He has sent me to bind up the brokenhearted, to proclaim freedom for the captives and release from darkness for the prisoners.”
                 </blockquote>
               </div>
               <div className="pt-3 border-t border-stone-100 text-xs text-stone-500">
                 <strong className="text-stone-800">The Prophetic Calling:</strong> Healing broken hearts, setting captives free, and bringing those sitting in confinement into light and hope.
+              </div>
+            </div>
+
+            {/* Acts 2:44-45 & 4:34-35 Card */}
+            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-emerald-800 text-xs font-mono font-bold">
+                  <span>ACTS 2:44–45 &amp; 4:34–35</span>
+                  <BookOpen className="w-4 h-4 text-emerald-700" />
+                </div>
+                <blockquote className="font-serif italic text-sm sm:text-base text-stone-900 leading-relaxed">
+                  “All who believed were together and had all things in common. And they were selling their possessions and belongings and distributing the proceeds to all, as any had need... There was not a needy person among them.”
+                </blockquote>
+              </div>
+              <div className="pt-3 border-t border-stone-100 text-xs text-stone-500">
+                <strong className="text-stone-800">Radical Community Sharing:</strong> Believers selling goods and sharing equally so that none remain in poverty, fulfilling the harvest of Isaac and storehouses of Joseph.
               </div>
             </div>
           </div>
@@ -514,20 +576,17 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
 
         {/* =========================================================================
             SECTION 4: OUR MISSION
-            Heading: "Our Mission: Preaching Good News, Empowering Lives"
-            Preserve verbatim:
-            “Preaching Good News to Poor and Captives through Farming Creativity and Gospel Outreach.”
             ========================================================================= */}
         <section id="our-mission" className="scroll-mt-24 space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="text-xs uppercase font-sans tracking-widest text-emerald-800 font-bold">
-              Sovereign Purpose
+              Official Constitutional Mandate
             </div>
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight text-balance">
-              Our Mission: Preaching Good News, Empowering Lives
+              Our Mission
             </h2>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              Our institutional compass is defined by a single, unvarnished mandate that guides every programme and village engagement.
+              Our institutional compass is defined by the official mission statement established in the IFHCFI constitution:
             </p>
           </div>
 
@@ -542,12 +601,12 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
                 Official Verbatim Mission Statement
               </div>
               <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight leading-snug text-balance">
-                “Preaching Good News to Poor and Captives through Farming Creativity and Gospel Outreach.”
+                &ldquo;{OFFICIAL_MISSION}&rdquo;
               </blockquote>
             </div>
 
             <div className="pt-4 border-t border-stone-100 max-w-2xl mx-auto text-xs sm:text-sm text-stone-600 leading-relaxed">
-              This statement captures our dual heartbeat: declaring the transformative truth of Jesus Christ while equipping communities with practical agrarian knowledge to overcome poverty with dignity.
+              Preserved exactly as provided in the IFHCFI Constitution, guiding our holistic approach to faith, education, sustainable farming, and compassionate community transformation.
             </div>
 
             {/* Two Practical Expressions */}
@@ -985,265 +1044,6 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
                 <span>Learn About Our Programmes</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
-
-              <button
-                onClick={() => scrollToSection('contact-registration')}
-                className="px-6 py-4 bg-transparent hover:bg-white/10 text-stone-200 border border-white/15 font-semibold text-sm rounded-2xl transition-colors cursor-pointer"
-              >
-                <span>Contact the Organisation</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* =========================================================================
-            SECTION 9: CONTACT AND REGISTRATION
-            Address: P.O. Box 177030, Kampala, Kigoogwa, Wakiso
-            Permit number: IND0007369NB
-            Bank details: Bank of Africa, Kawempe branch (Account: 08654280006)
-            Handled discreetly with verification notes before public publication/transfer
-            ========================================================================= */}
-        <section id="contact-registration" className="space-y-8 scroll-mt-24">
-          <div className="space-y-2">
-            <div className="text-xs uppercase font-sans tracking-widest text-emerald-800 font-bold">
-              Institutional Compliance &amp; Verification
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900 tracking-tight text-balance">
-              Contact &amp; Registration
-            </h2>
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              Official statutory registration details, headquarters address, and verified banking channels.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Official Registration & Address Card (7 cols) */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-6">
-              <div className="flex items-center justify-between border-b border-stone-100 pb-4">
-                <div>
-                  <h3 className="font-serif font-bold text-lg text-stone-900">
-                    Statutory Registration Information
-                  </h3>
-                  <div className="text-xs text-stone-500">Government of the Republic of Uganda · NGO Bureau</div>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                  <span>Licensed NGO</span>
-                </div>
-              </div>
-
-              {/* Verified Details Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                  <span className="text-stone-500 font-medium">Registered Organisation Name</span>
-                  <div className="font-bold text-stone-900">IFHCFI ACE Hub</div>
-                  <div className="text-[11px] text-stone-500">Aid Combat Empowerment Center Hub</div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                  <span className="text-stone-500 font-medium">NGO Permit Number</span>
-                  <div className="font-mono font-bold text-stone-900 text-sm flex items-center justify-between">
-                    <span>IND0007369NB</span>
-                    <button
-                      onClick={() => handleCopy('IND0007369NB', 'permit')}
-                      className="p-1 rounded bg-stone-200/80 hover:bg-stone-300 text-stone-700 cursor-pointer"
-                      title="Copy Permit Number"
-                    >
-                      {copiedKey === 'permit' ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-                  <div className="text-[11px] text-stone-500">National Bureau for Non-Governmental Organisations</div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1 sm:col-span-2">
-                  <span className="text-stone-500 font-medium">Official Postal &amp; Physical Address</span>
-                  <div className="font-bold text-stone-900 flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                    <span>P.O. Box 177030, Kampala, Kigoogwa, Wakiso, Uganda</span>
-                  </div>
-                  <div className="text-[11px] text-stone-500 pl-6">Operations centered in Wakiso District with countrywide outreach.</div>
-                </div>
-              </div>
-
-              {/* Working Contact & Enquiry Form */}
-              <div className="pt-4 border-t border-stone-100 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-serif font-bold text-base text-stone-900">
-                    Official Message &amp; Partnership Enquiry
-                  </h4>
-                  <span className="text-xs text-stone-500">Direct response from Wakiso desk</span>
-                </div>
-
-                {enquirySubmitted ? (
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-                    <div className="font-bold flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-700" />
-                      <span>Enquiry Submitted Successfully</span>
-                    </div>
-                    <p>Your message has been registered with our team in Wakiso. We will respond promptly to your provided email.</p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleEnquirySubmit} className="space-y-3 text-xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-stone-600 font-semibold mb-1">Your Name *</label>
-                        <input
-                          type="text"
-                          required
-                          value={enquiryName}
-                          onChange={(e) => setEnquiryName(e.target.value)}
-                          placeholder="Full Name"
-                          className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-stone-600 font-semibold mb-1">Email Address *</label>
-                        <input
-                          type="email"
-                          required
-                          value={enquiryEmail}
-                          onChange={(e) => setEnquiryEmail(e.target.value)}
-                          placeholder="email@example.com"
-                          className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-stone-600 font-semibold mb-1">Area of Interest</label>
-                      <select
-                        value={enquiryTopic}
-                        onChange={(e) => setEnquiryTopic(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
-                      >
-                        <option value="general">General Enquiries &amp; Welcome</option>
-                        <option value="partnership">Church &amp; Institutional Partnership</option>
-                        <option value="prison-ministry">Prison Ministry &amp; Reintegration</option>
-                        <option value="farming-creativity">Farming Creativity &amp; Seed Support</option>
-                        <option value="financial">Financial Details &amp; Giving Verification</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-stone-600 font-semibold mb-1">Message *</label>
-                      <textarea
-                        required
-                        rows={3}
-                        value={enquiryMessage}
-                        onChange={(e) => setEnquiryMessage(e.target.value)}
-                        placeholder="How can we assist or partner together in the Gospel?"
-                        className="w-full px-3 py-2 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="px-5 py-2.5 bg-[#0D281A] hover:bg-emerald-900 text-white font-bold rounded-xl transition-colors cursor-pointer flex items-center gap-2"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>Send Enquiry</span>
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Discreet Bank of Africa Kawempe Details Card (5 cols) */}
-            <div className="lg:col-span-5 bg-[#0D281A] text-white p-6 sm:p-8 rounded-3xl border border-emerald-950 shadow-md space-y-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
-                  <div className="text-xs font-mono uppercase text-yellow-300 font-bold">
-                    Official Bank Details
-                  </div>
-                  <h3 className="font-serif font-bold text-lg text-white">
-                    Bank of Africa, Kawempe Branch
-                  </h3>
-                </div>
-                <Building2 className="w-5 h-5 text-yellow-300" />
-              </div>
-
-              {/* Discreet Information Notice */}
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-2 text-stone-300 leading-relaxed">
-                <div className="flex items-center gap-2 text-white font-semibold">
-                  <Lock className="w-4 h-4 text-yellow-300" />
-                  <span>Security &amp; Discreet Disclosure</span>
-                </div>
-                <p>
-                  To prevent unauthorized diversion, please verify financial details directly with the IFHCFI ACE Hub administration before executing direct wire or mobile transfers.
-                </p>
-              </div>
-
-              {/* Bank Details Container */}
-              <div className="space-y-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-white/10 space-y-1">
-                  <div className="text-[10px] text-stone-400 font-mono uppercase">Banking Institution</div>
-                  <div className="font-bold text-stone-100 text-sm">Bank of Africa</div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-white/10 space-y-1">
-                  <div className="text-[10px] text-stone-400 font-mono uppercase">Branch</div>
-                  <div className="font-bold text-stone-100 text-sm">Kawempe Branch, Kampala</div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-white/10 space-y-1">
-                  <div className="text-[10px] text-stone-400 font-mono uppercase">Account Name</div>
-                  <div className="font-bold text-yellow-300 text-xs">
-                    Aid Combat Empowerment Center Hub (IFHCFI ACE Hub)
-                  </div>
-                </div>
-
-                {/* Account Number Toggle */}
-                <div className="pt-2">
-                  <button
-                    onClick={() => setShowBankDetails(!showBankDetails)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-stone-200 border border-white/20 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                  >
-                    {showBankDetails ? (
-                      <>
-                        <EyeOff className="w-3.5 h-3.5 text-yellow-300" />
-                        <span>Hide Bank Account Digits</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3.5 h-3.5 text-yellow-300" />
-                        <span>Reveal Bank Account Digits</span>
-                      </>
-                    )}
-                  </button>
-
-                  {showBankDetails && (
-                    <div className="mt-3 p-4 rounded-2xl bg-white/15 border border-yellow-300/30 text-xs space-y-3 animate-in fade-in">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-stone-300 font-mono uppercase">Account Number</span>
-                        <button
-                          onClick={() => handleCopy('08654280006', 'bank-acc')}
-                          className="px-2 py-0.5 rounded bg-yellow-400 text-stone-950 font-bold text-[10px] flex items-center gap-1 cursor-pointer"
-                        >
-                          {copiedKey === 'bank-acc' ? <Check className="w-3 h-3 text-stone-950" /> : <Copy className="w-3 h-3" />}
-                          <span>{copiedKey === 'bank-acc' ? 'Copied' : 'Copy'}</span>
-                        </button>
-                      </div>
-                      <div className="font-mono text-base font-bold text-white tracking-wider">
-                        08654280006
-                      </div>
-                      <p className="text-[11px] text-stone-300 italic pt-1 border-t border-white/10">
-                        * Please verify these details with the organisation before executing any transfer.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Verification Protocol Box */}
-              <div className="p-4 rounded-2xl bg-emerald-950/80 border border-emerald-800 text-[11px] text-stone-300 space-y-2">
-                <div className="font-semibold text-emerald-300">Donor Verification Protocol:</div>
-                <p className="leading-relaxed">
-                  Financial details are presented for transparent governance. All prospective donors and institutional partners are encouraged to confirm with the administrative desk prior to sending remittances.
-                </p>
-                <div className="pt-1 text-stone-400">
-                  Headquarters: P.O. Box 177030, Kampala, Kigoogwa, Wakiso, Uganda
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -1252,3 +1052,4 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onNavigate, onOpenDo
     </div>
   );
 };
+

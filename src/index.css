@@ -48,6 +48,26 @@ pre {
   }
 }
 
+@keyframes continuousLogoSlideLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-continuous-slide-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: continuousLogoSlideLeft 28s linear infinite;
+}
+
+.animate-continuous-slide-left:hover {
+  animation-play-state: paused;
+}
+
 .animate-slide-left {
   display: inline-block;
   white-space: nowrap;

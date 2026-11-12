@@ -219,15 +219,13 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Action Buttons: Primary Orange & Secondary Frosted Pills */}
             <div className="animate-hero-actions flex flex-wrap items-center gap-3 pt-2">
-              {/* Primary 1: DONATE NOW (Reference Vibrant Orange Button) */}
+              {/* Primary 1: DONATE NOW (Text-Only Vibrant Orange Button) */}
               <button
                 type="button"
                 onClick={onOpenDonateModal}
-                className="px-6 py-3.5 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm tracking-wide shadow-xl shadow-orange-950/30 hover:shadow-orange-500/25 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
+                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-sm tracking-wide shadow-xl shadow-orange-950/30 hover:shadow-orange-500/25 transition-all cursor-pointer active:scale-95"
               >
-                <Heart className="w-4 h-4 fill-current text-white" />
                 <span>DONATE NOW</span>
-                <ArrowRight className="w-4 h-4 text-white" />
               </button>
 
               {/* Primary 2: Explore Our Programmes */}

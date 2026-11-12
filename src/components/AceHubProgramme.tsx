@@ -16,30 +16,32 @@ import {
   ChevronRight, 
   Download, 
   Loader2, 
-  Clock, 
   AlertTriangle, 
   Compass, 
-  Maximize2,
-  RefreshCw,
-  Sparkles,
-  Info,
-  Scale,
-  Users,
-  Search,
-  ExternalLink,
-  Trees,
-  Wheat,
-  Leaf,
-  Flower2,
-  Bird,
-  Sunrise,
-  SunMedium,
-  Apple
+  RefreshCw, 
+  Sparkles, 
+  Info, 
+  Scale, 
+  Users, 
+  Trees, 
+  Wheat, 
+  Leaf, 
+  Flower2, 
+  Bird, 
+  Sunrise, 
+  SunMedium, 
+  Apple,
+  FileText
 } from 'lucide-react';
 import { generateAndDownloadPDF } from '../utils/pdfGenerator';
 import { PillCtaButton } from './PillCtaButton';
 import { CORE_FACILITIES } from '../data/organizationData';
 import livestockImg from '../assets/images/livestock_husbandry_unit_1790193113014.jpg';
+import heroImg from '../assets/images/hero_ugandan_farming_1790193085963.jpg';
+import trainingImg from '../assets/images/vocational_skills_training_1790273232078.jpg';
+import prisonImg from '../assets/images/prison_reintegration_1790277940920.jpg';
+import waterImg from '../assets/images/clean_water_well_1790277928820.jpg';
+import treeImg from '../assets/images/tree_agroforestry_1790277966958.jpg';
 
 interface AceHubProgrammeProps {
   onNavigate: (page: string) => void;
@@ -199,7 +201,7 @@ const CHAINS_DATA = [
     tag: 'Economic Dependency',
     problem: 'Extreme financial distress, zero savings, debt bondage, and perpetual reliance on temporary emergency handouts.',
     response: 'Enterprise incubation, starter-kit distributions, cooperative value addition, and direct market linkage that turns vulnerable families into wealth producers.',
-    color: 'border-red-200 bg-red-50/50 text-red-800',
+    color: 'border-red-200 bg-red-50/60 text-red-900',
     iconBg: 'bg-red-100 text-red-700',
   },
   {
@@ -208,7 +210,7 @@ const CHAINS_DATA = [
     tag: 'Production Collapse',
     problem: 'Poor quality feeds, undetected diseases, lack of inputs, soil exhaustion, zero testing, and severe crop failure.',
     response: 'Climate-resilient greenhouse dome farming, high-germination seedling nursery, diagnostic lab screening ("Test Before You Treat"), and bio-secure livestock systems.',
-    color: 'border-amber-200 bg-amber-50/50 text-amber-800',
+    color: 'border-amber-200 bg-amber-50/60 text-amber-900',
     iconBg: 'bg-amber-100 text-amber-700',
   },
   {
@@ -217,7 +219,7 @@ const CHAINS_DATA = [
     tag: 'Social & Skills Exclusion',
     problem: 'Functional illiteracy, technical skill deficiencies, youth unemployment, and harsh ex-prisoner reintegration barriers.',
     response: 'Hands-on vocational trades, 12-month post-prison restorative reintegration pipeline, farmer business mentoring, and rural church leadership development.',
-    color: 'border-blue-200 bg-blue-50/50 text-blue-800',
+    color: 'border-blue-200 bg-blue-50/60 text-blue-900',
     iconBg: 'bg-blue-100 text-blue-700',
   },
 ];
@@ -335,8 +337,6 @@ const NETWORK_LOCATIONS = [
     status: 'Active Headquarters',
     location: 'Kigogwa, Wakiso District, Central Uganda',
     coordinates: '0.3944° N, 32.4797° E',
-    mapX: 47, // % from left on Uganda SVG
-    mapY: 68, // % from top on Uganda SVG
     acreage: 'Flagship Intensive Campus',
     description: 'The operational nerve center of IFHCFI. Coordinates all national administration, community programmes, prison ministry reintegration, greenhouse seedling germination, and diagnostic lab coordination.',
     keyRoles: [
@@ -358,8 +358,6 @@ const NETWORK_LOCATIONS = [
     status: 'Phased Development',
     location: 'Nakasongola District, Central Savannah Corridor, Uganda',
     coordinates: '1.3089° N, 32.4564° E',
-    mapX: 48,
-    mapY: 48,
     acreage: '300 Total Acres',
     description: 'A planned massive agricultural production and vocational training center designed for commercial scale crop multiplication, beef and dairy cattle ranching, large-scale aquaculture, and regional farmer apprenticeships.',
     keyRoles: [
@@ -371,7 +369,7 @@ const NETWORK_LOCATIONS = [
       'Residential agricultural academy & vocational campus',
       'Regional agro-processing, warehousing & value addition facility',
     ],
-    image: '/src/assets/images/hero_ugandan_farming_1790193085963.jpg',
+    image: heroImg,
   },
   {
     id: 'busia',
@@ -381,8 +379,6 @@ const NETWORK_LOCATIONS = [
     status: 'Operational Outreach',
     location: 'Busia District, Eastern Uganda Border Corridor',
     coordinates: '0.4688° N, 34.0906° E',
-    mapX: 74,
-    mapY: 66,
     acreage: 'Regional Mobilization Base',
     description: 'Strategic eastern regional outreach point connecting Ugandan farmers with cooperative mobilization, cross-border commercial trade, rural church partnerships, and youth startup incubation.',
     keyRoles: [
@@ -393,22 +389,26 @@ const NETWORK_LOCATIONS = [
       'Youth agribusiness startup incubation & mentoring',
       'Rural church economic empowerment & pastoral fellowship',
     ],
-    image: '/src/assets/images/tree_agroforestry_1790277966958.jpg',
+    image: treeImg,
   },
 ];
+
+type SectionTabId = 'overview' | 'network' | 'facilities' | 'continuum' | 'production-lab';
 
 export const AceHubProgramme: React.FC<AceHubProgrammeProps> = ({
   onNavigate,
   onOpenDonateModal,
   onOpenDocModal,
 }) => {
+  const [activeTab, setActiveTab] = useState<SectionTabId>('overview');
   const [activeStep, setActiveStep] = useState<number>(0);
   const [selectedLocationId, setSelectedLocationId] = useState<string>('wakiso');
-  const [isDownloading, setIsDownloading] = useState(false);
   const [selectedFacilityId, setSelectedFacilityId] = useState<string>('dome-farm');
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const selectedLocation = NETWORK_LOCATIONS.find(l => l.id === selectedLocationId) || NETWORK_LOCATIONS[0];
   const activeStepData = TRANSFORMATION_STEPS[activeStep];
+  const selectedFacility = CORE_FACILITIES.find(f => f.id === selectedFacilityId) || CORE_FACILITIES[1];
 
   const handleDownloadPDF = (type: 'concept-note' | 'starter-kit') => {
     setIsDownloading(true);
@@ -423,8 +423,6 @@ export const AceHubProgramme: React.FC<AceHubProgrammeProps> = ({
     }, 200);
   };
 
-  const selectedFacility = CORE_FACILITIES.find(f => f.id === selectedFacilityId) || CORE_FACILITIES[1];
-
   const facilityMedia: Record<string, { src: string; caption: string }> = {
     'dome-farm': {
       src: 'https://i.postimg.cc/C1qp29XX/Gemini-Generated-Image-1ppnm1ppnm1ppnm1.jpg',
@@ -435,839 +433,790 @@ export const AceHubProgramme: React.FC<AceHubProgrammeProps> = ({
       caption: 'Livestock Husbandry Unit · Zero-grazing dairy goats & poultry breeding',
     },
     'training-hall': {
-      src: '/src/assets/images/vocational_skills_training_1790273232078.jpg',
+      src: trainingImg,
       caption: 'Main Vocational Hall · Practical technical trades & apprenticeship benches',
     },
     'store-counseling': {
-      src: '/src/assets/images/prison_reintegration_1790277940920.jpg',
+      src: prisonImg,
       caption: 'Store & Counseling Office · Trauma reconciliation & starter-kit distribution',
     },
     'water-sanitation': {
-      src: '/src/assets/images/clean_water_well_1790277928820.jpg',
+      src: waterImg,
       caption: 'Integrated Water & Sanitation · Deep borehole pump & rainwater harvesting',
     },
   };
 
+  const tabs: { id: SectionTabId; label: string; badge?: string }[] = [
+    { id: 'overview', label: '1. Strategic Blueprint & 12 Pillars' },
+    { id: 'network', label: '2. Tri-Regional Network & Map', badge: '3 Hubs' },
+    { id: 'facilities', label: '3. Campus Facilities', badge: '5 Units' },
+    { id: 'continuum', label: '4. 11-Step Transformation Model' },
+    { id: 'production-lab', label: '5. Production & Lab Testing' },
+  ];
+
   return (
-    <div className="space-y-16 lg:space-y-24 font-sans text-stone-800">
-      {/* ==================================================
-          SECTION 4: HERO SECTION
-          ================================================== */}
-      <section className="relative rounded-3xl overflow-hidden text-white shadow-2xl bg-stone-950 p-6 sm:p-10 lg:p-14">
-        {/* Relevant Background Image & Scrim */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://i.postimg.cc/C1qp29XX/Gemini-Generated-Image-1ppnm1ppnm1ppnm1.jpg" 
-            alt="Aid Combat Empowerment Center (ACE Hub) demonstration greenhouse and nursery facilities" 
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-[1.05]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/80 to-stone-950/40" />
-          <div className="absolute inset-0 bg-stone-950/20 backdrop-blur-[1px]" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl space-y-6">
-          {/* Header pill badges */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-stone-100 text-xs font-semibold backdrop-blur-md">
-              <MapPin className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Flagship Strategic Hub · Wakiso, Nakasongola &amp; Busia</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/30 text-yellow-300 text-xs font-semibold font-mono">
-              <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Integrated Rural Transformation</span>
-            </div>
-          </div>
-
-          {/* Main Title & Subtitle */}
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
-              AID COMBAT EMPOWERMENT CENTER
-            </h1>
-            <p className="text-yellow-300 font-serif italic text-lg sm:text-2xl font-medium tracking-wide">
-              &ldquo;Putting Faith in Action to Break the Chains of Poverty&rdquo;
-            </p>
-          </div>
-
-          {/* Supporting Text */}
-          <p className="text-stone-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl">
-            The IFHCFI Aid Combat Empowerment Center is an integrated rural transformation programme designed to strengthen farming, develop practical skills, support rehabilitation, create livelihoods, connect producers to markets and empower rural communities.
-          </p>
-
-          {/* Core Philosophy Continuum (Clean cardless typography) */}
-          <div className="pt-1 space-y-1.5 border-t border-white/15">
-            <div className="text-[11px] font-mono uppercase text-yellow-300 font-bold tracking-wider flex items-center gap-1.5">
-              <RefreshCw className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Core Transformation Continuum:</span>
-            </div>
-            <p className="text-xs sm:text-sm text-stone-200 font-mono tracking-tight leading-relaxed">
-              Train <span className="text-yellow-400">→</span> Test <span className="text-yellow-400">→</span> Treat <span className="text-yellow-400">→</span> Produce <span className="text-yellow-400">→</span> Add Value <span className="text-yellow-400">→</span> Market <span className="text-yellow-400">→</span> Create Wealth <span className="text-yellow-400">→</span> Give Back
-            </p>
-          </div>
-
-          {/* CTAs */}
-          <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="#transformation-model"
-              className="px-6 py-3 bg-yellow-400 hover:bg-yellow-300 text-stone-950 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer"
-            >
-              <span>Explore Our Model</span>
-              <ArrowRight className="w-4 h-4 text-stone-950" />
-            </a>
-
-            <button
-              onClick={onOpenDonateModal}
-              className="px-6 py-3 bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer"
-            >
-              <HeartHandshake className="w-4 h-4 text-yellow-300" />
-              <span>Support the ACE Hub</span>
-            </button>
-
-            <button
-              onClick={() => handleDownloadPDF('concept-note')}
-              disabled={isDownloading}
-              className="px-5 py-3 bg-white/10 hover:bg-white/20 text-stone-200 border border-white/20 font-medium text-xs sm:text-sm rounded-xl transition-all flex items-center gap-2 cursor-pointer"
-            >
-              {isDownloading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-yellow-300" />
-              ) : (
-                <Download className="w-4 h-4 text-yellow-300" />
-              )}
-              <span>Download Concept Note (PDF)</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 3: POSITIONING HIGHLIGHT
-          ================================================== */}
-      <section className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-xs space-y-6">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-            Holistic Definition &amp; Mandate
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
-            An Integrated Rural Transformation Center
-          </h2>
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            The ACE Hub is not simply a farm, church project, laboratory, rehabilitation centre, or charity programme. It integrates 12 essential community pillars into a cohesive, self-reinforcing engine for sustainable prosperity:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 pt-2">
-          {[
-            { label: 'Sustainable Agriculture', icon: Sprout },
-            { label: 'Agricultural Lab Services', icon: TestTube },
-            { label: 'Practical Skills Training', icon: Wrench },
-            { label: 'Functional Education', icon: GraduationCap },
-            { label: 'Trauma Rehabilitation', icon: HeartHandshake },
-            { label: 'Prison Ministry Reentry', icon: Scale },
-            { label: 'Enterprise Incubation', icon: TrendingUp },
-            { label: 'Agro Value Addition', icon: Layers },
-            { label: 'Collective Marketing', icon: Users },
-            { label: 'Rural Church Empowerment', icon: Building2 },
-            { label: 'Community Development', icon: MapPin },
-            { label: 'Youth Startup Support', icon: Sparkles },
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-emerald-50/70 hover:border-emerald-300 transition-all flex items-center gap-3 group"
-              >
-                <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#164E33] flex items-center justify-center shrink-0 group-hover:bg-[#164E33] group-hover:text-white transition-colors">
-                  <Icon className="w-4 h-4" />
-                </div>
-                <span className="text-xs font-semibold text-stone-800 leading-tight">
-                  {item.label}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 5: WHY THE ACE HUB EXISTS
-          ================================================== */}
-      <section className="space-y-8">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-            Root Cause Diagnosis
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
-            WHY THE ACE HUB EXISTS
-          </h2>
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            Rural Uganda faces interwoven, compounding bottlenecks that trap hard-working households in poverty. The ACE Hub addresses all twelve structural challenges under one unified roof:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {WHY_ACE_EXISTS_CHALLENGES.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all space-y-2 flex flex-col justify-between"
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
-                    Challenge {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-                  </span>
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-                </div>
-                <h3 className="font-serif font-bold text-base text-stone-900 pt-1">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 6: BREAKING THE THREE CHAINS
-          ================================================== */}
-      <section className="space-y-8 bg-stone-900 text-white p-6 sm:p-10 lg:p-12 rounded-3xl shadow-xl">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-emerald-400 tracking-wider">
-            Strategic Liberation Model
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-white tracking-tight">
-            BREAKING THE 3 CHAINS
-          </h2>
-          <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
-            By addressing root causes simultaneously, the ACE Hub operates as an integrated antidote to the three crushing chains keeping rural Ugandan families dependent:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {CHAINS_DATA.map((chain) => (
-            <div
-              key={chain.number}
-              className="rounded-2xl border border-stone-700 bg-stone-800/80 p-6 flex flex-col justify-between space-y-6 hover:border-emerald-400/60 transition-all shadow-md group"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-serif font-bold text-emerald-400 font-mono">
-                    CHAIN {chain.number}
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-stone-700 text-stone-200 border border-stone-600">
-                    {chain.tag}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-serif font-bold text-white tracking-tight">
-                    {chain.chain}
-                  </h3>
-                  <div className="mt-2 p-3 rounded-xl bg-red-950/40 border border-red-500/20 text-xs text-red-200 leading-relaxed">
-                    <span className="font-bold text-red-300 block mb-0.5">The Problem:</span>
-                    {chain.problem}
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-100 leading-relaxed space-y-1">
-                <span className="font-bold text-emerald-300 flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>ACE Hub Integrated Response:</span>
-                </span>
-                <p className="text-emerald-100/90">{chain.response}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 7: OUR TRANSFORMATION MODEL
-          ================================================== */}
-      <section id="transformation-model" className="space-y-8 scroll-mt-24">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-            11-Step Interactive Pathway
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
-            OUR TRANSFORMATION MODEL
-          </h2>
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            Every trainee and participating household journeys through eleven disciplined milestones—from initial vulnerability identification to wealth generation and giving back:
-          </p>
-        </div>
-
-        {/* Step Selector Ribbon */}
-        <div className="p-2 bg-stone-100 rounded-2xl border border-stone-200 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-max">
-            {TRANSFORMATION_STEPS.map((s, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <button
-                  key={s.step}
-                  onClick={() => setActiveStep(idx)}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#164E33] text-white shadow-sm font-bold'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-white'
-                  }`}
-                >
-                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isActive ? 'bg-emerald-800 text-emerald-200' : 'bg-stone-200 text-stone-700'}`}>
-                    {s.step}
-                  </span>
-                  <span>{s.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Active Step Showcase Card */}
-        <div className="bg-gradient-to-br from-white to-stone-50 rounded-3xl border-2 border-emerald-600/30 p-6 sm:p-10 shadow-lg relative overflow-hidden">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-4 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200">
-                  Step {activeStepData.step} of 11
-                </span>
-                <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
-                  {activeStepData.tag}
-                </span>
-              </div>
-
-              <h3 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
-                {activeStepData.name}
-              </h3>
-
-              <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-                {activeStepData.summary}
-              </p>
-
-              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-900">
-                  <span className="font-bold">Demonstrated Field Impact: </span>
-                  {activeStepData.impact}
-                </div>
-              </div>
-            </div>
-
-            {/* Stepper Navigator Controls */}
-            <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-3 shrink-0">
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setActiveStep(prev => (prev > 0 ? prev - 1 : TRANSFORMATION_STEPS.length - 1))}
-                  className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
-                >
-                  Previous Step
-                </button>
-                <button
-                  onClick={() => setActiveStep(prev => (prev < TRANSFORMATION_STEPS.length - 1 ? prev + 1 : 0))}
-                  className="px-4 py-2.5 rounded-xl bg-[#164E33] hover:bg-[#0D281A] text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1.5"
-                >
-                  <span>Next Step</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <span className="text-[11px] font-mono text-stone-400">
-                Click any milestone in the continuum ribbon above
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 8 & 9: AGRICULTURAL LABORATORY ("TEST BEFORE YOU TREAT")
-          ================================================== */}
-      <section className="bg-emerald-950 text-white rounded-3xl p-6 sm:p-10 lg:p-14 shadow-xl border border-emerald-800/60 space-y-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30">
-              <TestTube className="w-3.5 h-3.5" />
-              <span>Scientific Agronomic Foundation</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight">
-              TEST BEFORE YOU TREAT
-            </h2>
-            <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
-              The laboratory is intended to strengthen the farming sector by making appropriate agricultural testing more accessible and helping farmers make better decisions before losses become severe.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-black/40 border border-emerald-500/30 text-xs text-emerald-200 max-w-sm space-y-1">
-            <div className="font-bold text-yellow-300 flex items-center gap-1.5 uppercase text-[11px] tracking-wider">
-              <Info className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Institutional Status Note</span>
-            </div>
-            <p className="text-emerald-100/80 leading-relaxed text-[11px]">
-              Services are currently undergoing phased development and capacity acquisition. Facilities are labeled transparently below as Planned, Developing, or Future Capacity.
-            </p>
-          </div>
-        </div>
-
-        {/* Flowchart Concept */}
-        <div className="space-y-4">
-          <div className="text-xs uppercase font-mono text-emerald-400 font-bold tracking-wider">
-            Diagnostic Logic Loop
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center">
-            {[
-              { step: 'PROBLEM', sub: 'Disease / Uncertainty', desc: 'Unexplained crop stunting, livestock fever, or feed refusal.', color: 'border-red-400/40 bg-red-950/40 text-red-200' },
-              { step: 'TEST', sub: 'Laboratory Analysis', desc: 'Sample collected & diagnostic assay executed.', color: 'border-amber-400/40 bg-amber-950/40 text-amber-200' },
-              { step: 'RESULT', sub: 'Evidence-Based Data', desc: 'Precise quantitative metrics (pH, bacteria, aflatoxins).', color: 'border-blue-400/40 bg-blue-950/40 text-blue-200' },
-              { step: 'ACTION', sub: 'Professional Guidance', desc: 'Exact agronomic lime, organic biocontrol, or veterinary remedy.', color: 'border-emerald-400/40 bg-emerald-950/60 text-emerald-200' },
-              { step: 'PROTECTION', sub: 'Avoid Avoidable Loss', desc: 'Preserves capital, ensures yields, and stabilizes income.', color: 'border-yellow-400/40 bg-yellow-950/40 text-yellow-200' },
-            ].map((flow, i) => (
-              <div key={i} className={`p-4 rounded-2xl border ${flow.color} flex flex-col justify-between space-y-2`}>
-                <div className="text-[10px] font-mono font-bold tracking-wider opacity-80">
-                  STAGE 0{i + 1}
-                </div>
-                <div className="text-base font-serif font-bold text-white">
-                  {flow.step}
-                </div>
-                <div className="text-xs font-semibold text-emerald-300">
-                  {flow.sub}
-                </div>
-                <p className="text-[11px] text-stone-300 leading-tight">
-                  {flow.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Why the Lab Matters Explanation Box */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-black/40 border border-emerald-500/30 space-y-4">
-          <div className="text-xl font-serif font-bold text-white flex items-center gap-2">
-            <span>Why the Lab Matters</span>
-            <span className="text-xs font-mono text-emerald-400 font-normal px-2.5 py-0.5 rounded-full bg-emerald-900/60 border border-emerald-700">
-              Core Principle
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-            Farmers can experience sudden losses when diseases or agricultural problems are not identified early. The ACE Hub aims to improve self-reliance by developing accessible testing capacity and connecting test results with appropriate agricultural action.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono font-bold text-yellow-300">
-            <span>TEST</span> <span>→</span> <span>UNDERSTAND</span> <span>→</span> <span>ACT</span> <span>→</span> <span>PROTECT</span> <span>→</span> <span>PRODUCE</span>
-          </div>
-        </div>
-
-        {/* Capabilities Grid */}
-        <div className="space-y-4">
-          <div className="text-xs uppercase font-mono text-emerald-400 font-bold tracking-wider">
-            Potential Lab Capacities (Phased Roadmap)
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {LAB_CAPABILITIES.map((cap, i) => (
-              <div
-                key={i}
-                className="p-5 rounded-2xl border border-emerald-800/80 bg-emerald-900/40 hover:border-emerald-500/60 transition-all space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-emerald-400">
-                      Cap #{i + 1}
-                    </span>
-                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${cap.statusColor}`}>
-                      {cap.status}
-                    </span>
-                  </div>
-                  <h4 className="font-serif font-bold text-base text-white">
-                    {cap.area}
-                  </h4>
-                  <p className="text-xs text-emerald-200/80 leading-relaxed">
-                    {cap.desc}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-emerald-800/60 text-[11px] text-emerald-300">
-                  <span className="font-bold">Protection Factor: </span>
-                  {cap.importance}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 10: AGRICULTURAL PRODUCTION
-          ================================================== */}
-      <section className="space-y-8">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-            Integrated Enterprises
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
-            BUILDING A PRODUCTIVE FARMING SYSTEM
-          </h2>
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            Practical production provides both commercial revenue for institutional sustainability and an immersive hands-on platform for training, youth apprenticeships, and starter-kit seed multiplication:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {PRODUCTION_SECTORS.map((sec, idx) => {
-            const Icon = sec.icon;
-            return (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl border border-stone-200 bg-white hover:border-emerald-300 hover:shadow-md transition-all flex flex-col justify-between space-y-3 group"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#164E33] flex items-center justify-center group-hover:bg-[#164E33] group-hover:text-white transition-colors">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-mono font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                      {sec.tag}
-                    </span>
-                  </div>
-                  <h3 className="font-serif font-bold text-base text-stone-900">
-                    {sec.title}
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    {sec.desc}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-400">
-                  <span>Demonstration &amp; Multiplied</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTIONS 11, 12, 13 & 14: OUR THREE HUBS & INTERACTIVE MAP
-          ================================================== */}
-      <section id="impact-network" className="space-y-10 scroll-mt-24">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-            Tri-Regional Footprint
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
-            OUR IMPACT NETWORK
-          </h2>
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            The IFHCFI Aid Combat Empowerment Center operates across three complementary hubs spanning central administration, major 300-acre agricultural production, and eastern border outreach:
-          </p>
-        </div>
-
-        {/* Location Switcher Tabs */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {NETWORK_LOCATIONS.map((loc) => {
-            const isSelected = selectedLocationId === loc.id;
+    <div className="space-y-12 font-sans text-stone-800">
+      
+      {/* 
+        ========================================================================
+        EXECUTIVE PILL NAVIGATOR: Clean, Responsive Tab Bar
+        Allows visitors and institutional donors to navigate effortlessly
+        ========================================================================
+      */}
+      <div className="sticky top-20 z-30 bg-[#FAF4EB]/95 backdrop-blur-md p-2 rounded-2xl border border-[#F0E6D8] shadow-md">
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
             return (
               <button
-                key={loc.id}
-                onClick={() => setSelectedLocationId(loc.id)}
-                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
-                  isSelected
-                    ? 'border-emerald-600 bg-emerald-50/80 shadow-sm ring-1 ring-emerald-600'
-                    : 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50'
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-2 shrink-0 ${
+                  isActive
+                    ? 'bg-[#0e3523] text-white font-bold shadow-sm ring-1 ring-emerald-700'
+                    : 'text-stone-700 hover:text-orange-600 hover:bg-white/80'
                 }`}
               >
-                <div className="flex items-center justify-between w-full">
-                  <span className="text-xs font-mono font-bold text-emerald-900">
-                    {loc.shortName}
-                  </span>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold border ${
-                    loc.id === 'wakiso' 
-                      ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
-                      : loc.id === 'nakasongola' 
-                      ? 'bg-amber-100 text-amber-800 border-amber-200' 
-                      : 'bg-blue-100 text-blue-800 border-blue-200'
+                <span>{tab.label}</span>
+                {tab.badge && (
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
+                    isActive ? 'bg-amber-400 text-stone-950' : 'bg-stone-200 text-stone-700'
                   }`}>
-                    {loc.tag}
+                    {tab.badge}
                   </span>
-                </div>
-                <div className="text-xs text-stone-500 font-medium line-clamp-1">
-                  {loc.location}
-                </div>
+                )}
               </button>
             );
           })}
         </div>
+      </div>
 
-        {/* Interactive Live Map Display */}
-        <div className="bg-stone-900 rounded-3xl p-6 sm:p-10 border border-stone-800 shadow-xl text-white space-y-8">
-          <div className="flex flex-col lg:flex-row gap-8 items-start">
-            {/* Visual Map Canvas / Vector Representation of Uganda */}
-            <div className="w-full lg:w-1/2 bg-stone-950 rounded-2xl p-6 border border-stone-800 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-emerald-400" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-stone-300">
-                    Uganda Operational Corridor Map
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800">
-                  Interactive GIS Model
-                </span>
+      {/* 
+        ========================================================================
+        TAB 1: STRATEGIC BLUEPRINT, 12 PILLARS & BREAKING THE 3 CHAINS
+        ========================================================================
+      */}
+      {activeTab === 'overview' && (
+        <div className="space-y-12 animate-in fade-in duration-300">
+          
+          {/* Integrated Definition & Mandate */}
+          <section className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/90 shadow-sm space-y-6">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Holistic Definition &amp; Mandate</span>
               </div>
-
-              {/* Simplified stylized SVG Uganda Map with geographic pins */}
-              <div className="relative w-full h-72 my-4 flex items-center justify-center">
-                <svg
-                  viewBox="0 0 400 400"
-                  className="w-full h-full max-h-72 drop-shadow-lg"
-                  aria-label="Map of Uganda showing Wakiso, Nakasongola, and Busia locations"
-                >
-                  {/* Uganda approximate border outline */}
-                  <path
-                    d="M 120 40 L 260 30 L 320 70 L 340 160 L 330 250 L 290 280 L 240 320 L 190 320 L 140 340 L 90 280 L 70 200 L 90 120 Z"
-                    fill="#1C2E24"
-                    stroke="#2D5A42"
-                    strokeWidth="2"
-                    strokeDasharray="4 4"
-                  />
-                  {/* Lake Victoria Representation */}
-                  <path
-                    d="M 190 320 C 230 310, 270 300, 310 330 C 290 360, 220 370, 190 320 Z"
-                    fill="#0F2B3E"
-                    stroke="#1D587A"
-                    strokeWidth="1.5"
-                  />
-                  <text x="225" y="340" fill="#4B86A9" fontSize="9" fontFamily="monospace">Lake Victoria</text>
-
-                  {/* Corridor Connector Lines between hubs */}
-                  <line
-                    x1="188"
-                    y1="250"
-                    x2="192"
-                    y2="185"
-                    stroke="#10B981"
-                    strokeWidth="2"
-                    strokeDasharray="3 3"
-                    className="animate-pulse"
-                  />
-                  <line
-                    x1="188"
-                    y1="250"
-                    x2="295"
-                    y2="245"
-                    stroke="#10B981"
-                    strokeWidth="2"
-                    strokeDasharray="3 3"
-                    className="animate-pulse"
-                  />
-
-                  {/* Pin 1: Nakasongola */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedLocationId('nakasongola')}
-                  >
-                    <circle cx="192" cy="185" r={selectedLocationId === 'nakasongola' ? '10' : '6'} fill="#F59E0B" className="transition-all" />
-                    <circle cx="192" cy="185" r="16" fill="none" stroke="#F59E0B" strokeWidth="1.5" opacity="0.6" className="animate-ping" />
-                    <text x="206" y="188" fill="#FDE68A" fontSize="11" fontWeight="bold">Nakasongola (300 Acres)</text>
-                  </g>
-
-                  {/* Pin 2: Wakiso */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedLocationId('wakiso')}
-                  >
-                    <circle cx="188" cy="250" r={selectedLocationId === 'wakiso' ? '11' : '7'} fill="#10B981" className="transition-all" />
-                    <circle cx="188" cy="250" r="18" fill="none" stroke="#10B981" strokeWidth="2" opacity="0.7" className="animate-ping" />
-                    <text x="120" y="254" fill="#6EE7B7" fontSize="11" fontWeight="bold">Wakiso (HQ)</text>
-                  </g>
-
-                  {/* Pin 3: Busia */}
-                  <g
-                    className="cursor-pointer group"
-                    onClick={() => setSelectedLocationId('busia')}
-                  >
-                    <circle cx="295" cy="245" r={selectedLocationId === 'busia' ? '10' : '6'} fill="#3B82F6" className="transition-all" />
-                    <circle cx="295" cy="245" r="15" fill="none" stroke="#3B82F6" strokeWidth="1.5" opacity="0.6" className="animate-ping" />
-                    <text x="245" y="235" fill="#93C5FD" fontSize="11" fontWeight="bold">Busia (Outreach)</text>
-                  </g>
-                </svg>
-              </div>
-
-              <div className="text-[11px] text-stone-400 flex items-center justify-between border-t border-stone-800 pt-2">
-                <span>Click any pin or tab to view station specs</span>
-                <span className="font-mono text-emerald-400">Uganda Corridor</span>
-              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+                An Integrated Rural Transformation Center
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
+                The ACE Hub is not simply a farm, church project, laboratory, rehabilitation centre, or charity programme. It integrates 12 essential community pillars into a cohesive, self-reinforcing engine for sustainable prosperity:
+              </p>
             </div>
 
-            {/* Selected Location Profile Card */}
-            <div className="w-full lg:w-1/2 space-y-5">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border ${
-                    selectedLocation.id === 'wakiso' 
-                      ? 'bg-emerald-950 text-emerald-300 border-emerald-700' 
-                      : selectedLocation.id === 'nakasongola' 
-                      ? 'bg-amber-950 text-amber-300 border-amber-700' 
-                      : 'bg-blue-950 text-blue-300 border-blue-700'
-                  }`}>
-                    {selectedLocation.status}
-                  </span>
-                  <span className="text-xs font-mono text-stone-400">
-                    {selectedLocation.coordinates}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-                  {selectedLocation.name}
-                </h3>
-
-                <div className="text-xs text-emerald-300 flex items-center gap-1.5 font-medium">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{selectedLocation.location}</span>
-                  <span className="text-stone-500">·</span>
-                  <span className="text-stone-300 font-mono">{selectedLocation.acreage}</span>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                {selectedLocation.description}
-              </p>
-
-              <div className="space-y-2">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                  Primary Mandate &amp; Core Functions:
-                </div>
-                <div className="space-y-1.5">
-                  {selectedLocation.keyRoles.map((role, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-stone-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{role}</span>
+            {/* 12 Integrated Community Pillars - Clean Structured Grid without 12 individual card boxes */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 pt-2">
+              {[
+                { label: 'Sustainable Agriculture', icon: Sprout },
+                { label: 'Agricultural Lab Services', icon: TestTube },
+                { label: 'Practical Skills Training', icon: Wrench },
+                { label: 'Functional Education', icon: GraduationCap },
+                { label: 'Trauma Rehabilitation', icon: HeartHandshake },
+                { label: 'Prison Ministry Reentry', icon: Scale },
+                { label: 'Enterprise Incubation', icon: TrendingUp },
+                { label: 'Agro Value Addition', icon: Layers },
+                { label: 'Collective Marketing', icon: Users },
+                { label: 'Rural Church Empowerment', icon: Building2 },
+                { label: 'Community Development', icon: MapPin },
+                { label: 'Youth Startup Support', icon: Sparkles },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-xl bg-[#FAF4EB]/60 hover:bg-[#FAF4EB] transition-colors flex items-center gap-2.5 group"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center shrink-0 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                      <Icon className="w-4 h-4" />
                     </div>
-                  ))}
-                </div>
+                    <span className="text-xs font-bold text-stone-800 leading-tight">
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Breaking The 3 Chains Section (Warm Cream Panel with Rich Strategic Cards - kept as necessary core impact cards) */}
+          <section className="bg-[#FAF4EB] border border-[#F0E6D8] rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Strategic Liberation Model</span>
               </div>
-
-              {selectedLocation.id === 'nakasongola' && (
-                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200">
-                  <span className="font-bold text-amber-300 block mb-0.5">Development Notice:</span>
-                  Nakasongola 300-Acre Agricultural Center is a planned/developing facility currently in land demarcation and phased zoning. Commercial facilities are slated for progressive capital rollout.
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 15: WAKISO FLAGSHIP OPERATIONAL FACILITIES
-          ================================================== */}
-      <section className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-xs space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-2">
-            <div className="text-xs uppercase font-semibold text-[#164E33] tracking-wider">
-              Wakiso Headquarters Operational Units
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
-              Five Operational Campus Facilities
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Explore the five integrated infrastructure structures currently powering daily agricultural demonstrations, vocational trades, and counseling at our Wakiso headquarters:
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => handleDownloadPDF('concept-note')}
-              className="px-4 py-2 text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Full Center Dossier</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Facility Selector Tabs */}
-        <div className="flex flex-wrap gap-2">
-          {CORE_FACILITIES.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => setSelectedFacilityId(f.id)}
-              className={`px-3 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
-                selectedFacilityId === f.id
-                  ? 'bg-[#164E33] text-white shadow-xs font-bold'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-              }`}
-            >
-              {f.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Selected Facility Detail */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-[#FBF9F5] p-6 sm:p-8 rounded-2xl border border-stone-200">
-          <div className="relative rounded-xl overflow-hidden border border-stone-200 h-64 sm:h-72 bg-stone-900 shadow-sm">
-            <img
-              src={facilityMedia[selectedFacility.id]?.src || 'https://i.postimg.cc/C1qp29XX/Gemini-Generated-Image-1ppnm1ppnm1ppnm1.jpg'}
-              alt={selectedFacility.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3 text-white text-xs font-medium">
-              {facilityMedia[selectedFacility.id]?.caption}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <span className="text-[11px] font-mono uppercase text-emerald-800 font-bold bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                {selectedFacility.category}
-              </span>
-              <h3 className="text-2xl font-serif font-bold text-stone-900 mt-1">
-                {selectedFacility.name}
-              </h3>
-              <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-                {selectedFacility.purpose}
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+                Breaking the 3 Crushing Chains
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
+                By addressing root causes simultaneously, the ACE Hub operates as an integrated antidote to the three crushing chains keeping rural Ugandan families dependent:
               </p>
             </div>
 
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono font-bold uppercase text-stone-700">
-                Key Components:
-              </span>
-              {selectedFacility.keyComponents.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-2 text-xs text-stone-700">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>{item}</span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CHAINS_DATA.map((chain) => (
+                <div
+                  key={chain.number}
+                  className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md transition-all group"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xl font-serif font-extrabold text-orange-600 font-mono">
+                        CHAIN {chain.number}
+                      </span>
+                      <span className="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">
+                        {chain.tag}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-serif font-bold text-stone-900 tracking-tight">
+                        {chain.chain}
+                      </h3>
+                      <div className="mt-2.5 p-3 rounded-xl bg-red-50 border border-red-200/70 text-xs text-red-900 leading-relaxed">
+                        <span className="font-bold text-red-800 block mb-0.5">The Bottleneck:</span>
+                        {chain.problem}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed space-y-1.5">
+                    <span className="font-bold text-emerald-800 flex items-center gap-1.5 uppercase text-[10px] tracking-wider">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>ACE Hub Integrated Response:</span>
+                    </span>
+                    <p className="text-emerald-900/90 font-medium">{chain.response}</p>
+                  </div>
                 </div>
               ))}
             </div>
+          </section>
 
-            <div className="pt-2 text-xs text-stone-500 italic">
-              Operational Role: {selectedFacility.operationalRole}
+          {/* Root Cause Diagnosis: 12 Challenges - Clean Diagnostic Register */}
+          <section className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm space-y-6">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Root Cause Diagnosis</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
+                Twelve Root Bottlenecks We Eliminate
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Rural Uganda faces compounding challenges that trap smallholders in perpetual poverty. The ACE Hub addresses all twelve structural challenges under one unified roof:
+              </p>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 pt-2">
+              {WHY_ACE_EXISTS_CHALLENGES.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="space-y-1.5 py-2 border-b border-stone-100 last:border-b-0"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                        #{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                      </span>
+                      <h3 className="font-serif font-bold text-sm text-stone-900">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <AlertTriangle className="w-3 h-3 text-amber-500 shrink-0" />
+                  </div>
+                  <p className="text-xs text-stone-600 leading-relaxed font-light pl-8">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </div>
+      )}
+
+      {/* 
+        ========================================================================
+        TAB 2: TRI-REGIONAL NETWORK & INTERACTIVE GIS MAP
+        ========================================================================
+      */}
+      {activeTab === 'network' && (
+        <div className="space-y-8 animate-in fade-in duration-300">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm space-y-6">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Tri-Regional Footprint</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+                Our Tri-Regional Impact Network
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
+                The IFHCFI Aid Combat Empowerment Center operates across three complementary hubs spanning central administration, major 300-acre agricultural production, and eastern border outreach:
+              </p>
+            </div>
+
+            {/* Location Switcher Tabs */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+              {NETWORK_LOCATIONS.map((loc) => {
+                const isSelected = selectedLocationId === loc.id;
+                return (
+                  <button
+                    key={loc.id}
+                    onClick={() => setSelectedLocationId(loc.id)}
+                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                      isSelected
+                        ? 'border-orange-500 bg-orange-50/70 shadow-sm ring-2 ring-orange-500'
+                        : 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between w-full">
+                      <span className="text-xs font-mono font-bold text-stone-900">
+                        {loc.shortName}
+                      </span>
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold border ${
+                        loc.id === 'wakiso' 
+                          ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
+                          : loc.id === 'nakasongola' 
+                          ? 'bg-amber-100 text-amber-800 border-amber-200' 
+                          : 'bg-blue-100 text-blue-800 border-blue-200'
+                      }`}>
+                        {loc.tag}
+                      </span>
+                    </div>
+                    <div className="text-xs text-stone-500 font-medium line-clamp-1">
+                      {loc.location}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Interactive Live Map Display */}
+            <div className="bg-[#0e3523] rounded-3xl p-6 sm:p-10 border border-emerald-800/60 shadow-xl text-white space-y-8">
+              <div className="flex flex-col lg:flex-row gap-8 items-start">
+                
+                {/* Visual Map Canvas / Vector Representation of Uganda */}
+                <div className="w-full lg:w-1/2 bg-[#092417] rounded-2xl p-6 border border-emerald-900/80 relative overflow-hidden flex flex-col justify-between min-h-[360px]">
+                  <div className="flex items-center justify-between border-b border-emerald-900/80 pb-3">
+                    <div className="flex items-center gap-2">
+                      <Compass className="w-4 h-4 text-amber-300" />
+                      <span className="text-xs font-mono uppercase tracking-wider text-emerald-200">
+                        Uganda Operational Corridor Map
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-amber-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                      Interactive Stations
+                    </span>
+                  </div>
+
+                  {/* Stylized SVG Uganda Map with geographic pins */}
+                  <div className="relative w-full h-64 my-4 flex items-center justify-center">
+                    <svg
+                      viewBox="0 0 400 400"
+                      className="w-full h-full max-h-64 drop-shadow-lg"
+                      aria-label="Map of Uganda showing Wakiso, Nakasongola, and Busia locations"
+                    >
+                      <path
+                        d="M 120 40 L 260 30 L 320 70 L 340 160 L 330 250 L 290 280 L 240 320 L 190 320 L 140 340 L 90 280 L 70 200 L 90 120 Z"
+                        fill="#154832"
+                        stroke="#2D7353"
+                        strokeWidth="2"
+                        strokeDasharray="4 4"
+                      />
+                      <path
+                        d="M 190 320 C 230 310, 270 300, 310 330 C 290 360, 220 370, 190 320 Z"
+                        fill="#0c2333"
+                        stroke="#1D587A"
+                        strokeWidth="1.5"
+                      />
+                      <text x="225" y="340" fill="#6ba7cd" fontSize="9" fontFamily="monospace">Lake Victoria</text>
+
+                      {/* Corridor lines */}
+                      <line x1="188" y1="250" x2="192" y2="185" stroke="#f59e0b" strokeWidth="2" strokeDasharray="3 3" />
+                      <line x1="188" y1="250" x2="295" y2="245" stroke="#f59e0b" strokeWidth="2" strokeDasharray="3 3" />
+
+                      {/* Pin: Nakasongola */}
+                      <g className="cursor-pointer" onClick={() => setSelectedLocationId('nakasongola')}>
+                        <circle cx="192" cy="185" r={selectedLocationId === 'nakasongola' ? '10' : '6'} fill="#F59E0B" />
+                        <text x="206" y="188" fill="#FDE68A" fontSize="11" fontWeight="bold">Nakasongola (300 Acres)</text>
+                      </g>
+
+                      {/* Pin: Wakiso */}
+                      <g className="cursor-pointer" onClick={() => setSelectedLocationId('wakiso')}>
+                        <circle cx="188" cy="250" r={selectedLocationId === 'wakiso' ? '11' : '7'} fill="#34D399" />
+                        <text x="120" y="254" fill="#6EE7B7" fontSize="11" fontWeight="bold">Wakiso (HQ)</text>
+                      </g>
+
+                      {/* Pin: Busia */}
+                      <g className="cursor-pointer" onClick={() => setSelectedLocationId('busia')}>
+                        <circle cx="295" cy="245" r={selectedLocationId === 'busia' ? '10' : '6'} fill="#60A5FA" />
+                        <text x="245" y="235" fill="#93C5FD" fontSize="11" fontWeight="bold">Busia (Outreach)</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div className="text-[11px] text-emerald-300/80 flex items-center justify-between border-t border-emerald-900/80 pt-2 font-mono">
+                    <span>Click any pin to inspect station</span>
+                    <span className="text-amber-300">Active Operational Hubs</span>
+                  </div>
+                </div>
+
+                {/* Selected Location Details */}
+                <div className="w-full lg:w-1/2 space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950">
+                        {selectedLocation.status}
+                      </span>
+                      <span className="text-xs font-mono text-emerald-300">
+                        {selectedLocation.coordinates}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                      {selectedLocation.name}
+                    </h3>
+
+                    <div className="text-xs text-amber-300 flex items-center gap-1.5 font-medium">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>{selectedLocation.location}</span>
+                      <span className="text-emerald-500">·</span>
+                      <span className="text-emerald-200 font-mono">{selectedLocation.acreage}</span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed font-light">
+                    {selectedLocation.description}
+                  </p>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
+                      Primary Mandate &amp; Core Functions:
+                    </div>
+                    <div className="space-y-1.5">
+                      {selectedLocation.keyRoles.map((role, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-emerald-100">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                          <span>{role}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {selectedLocation.id === 'nakasongola' && (
+                    <div className="p-3.5 rounded-xl bg-amber-950/60 border border-amber-500/40 text-xs text-amber-200">
+                      <span className="font-bold text-amber-300 block mb-0.5">Development Notice:</span>
+                      Nakasongola 300-Acre Agricultural Center is a planned/developing facility currently in land demarcation and phased zoning. Commercial facilities are slated for progressive capital rollout.
+                    </div>
+                  )}
+                </div>
+
+              </div>
+            </div>
+
           </div>
         </div>
-      </section>
+      )}
 
-      {/* ==================================================
-          SECTION 16: CALL TO ACTION BANNER
-          ================================================== */}
-      <section className="bg-gradient-to-br from-[#0B3D2E] to-[#042419] rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center space-y-6 border border-emerald-800/40">
-        <div className="max-w-2xl mx-auto space-y-3">
+      {/* 
+        ========================================================================
+        TAB 3: FIVE CAMPUS FACILITIES (Wakiso HQ)
+        ========================================================================
+      */}
+      {activeTab === 'facilities' && (
+        <div className="space-y-8 animate-in fade-in duration-300">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm space-y-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                  <span className="w-2 h-2 rounded-full bg-orange-500" />
+                  <span>Wakiso Headquarters Infrastructure</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
+                  Five Operational Campus Facilities
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                  Explore the five integrated infrastructure structures currently powering daily agricultural demonstrations, vocational trades, and counseling at our Wakiso headquarters:
+                </p>
+              </div>
+
+              <button
+                onClick={() => handleDownloadPDF('concept-note')}
+                className="px-4 py-2 text-xs font-semibold text-stone-800 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer self-start lg:self-auto border border-stone-200"
+              >
+                <Download className="w-3.5 h-3.5 text-orange-600" />
+                <span>Download Facility Dossier</span>
+              </button>
+            </div>
+
+            {/* Facility Selector Tabs */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {CORE_FACILITIES.map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setSelectedFacilityId(f.id)}
+                  className={`px-4 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
+                    selectedFacilityId === f.id
+                      ? 'bg-[#0e3523] text-white shadow-sm ring-2 ring-emerald-700'
+                      : 'bg-[#FAF4EB] text-stone-700 hover:bg-stone-100 border border-[#F0E6D8]'
+                  }`}
+                >
+                  {f.name}
+                </button>
+              ))}
+            </div>
+
+            {/* Selected Facility Detail Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF4EB]/70 p-6 sm:p-8 rounded-3xl border border-[#F0E6D8]">
+              
+              <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border-2 border-white h-72 sm:h-80 bg-stone-900 shadow-md">
+                <img
+                  src={facilityMedia[selectedFacility.id]?.src || 'https://i.postimg.cc/C1qp29XX/Gemini-Generated-Image-1ppnm1ppnm1ppnm1.jpg'}
+                  alt={selectedFacility.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white text-xs font-medium">
+                  {facilityMedia[selectedFacility.id]?.caption}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-4">
+                <div>
+                  <span className="text-[11px] font-mono uppercase text-orange-700 font-bold bg-orange-100 px-3 py-1 rounded-full border border-orange-200">
+                    {selectedFacility.category}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-2">
+                    {selectedFacility.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
+                    {selectedFacility.purpose}
+                  </p>
+                </div>
+
+                <div className="space-y-2 pt-2 border-t border-[#E8DFCE]">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-800">
+                    Key Components:
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {selectedFacility.keyComponents.map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2 text-xs text-stone-700 py-1 px-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2 text-xs text-stone-500 italic font-medium">
+                  Operational Role: {selectedFacility.operationalRole}
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* 
+        ========================================================================
+        TAB 4: 11-STEP TRANSFORMATION CONTINUUM
+        ========================================================================
+      */}
+      {activeTab === 'continuum' && (
+        <div className="space-y-8 animate-in fade-in duration-300">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm space-y-8">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Disciplined Milestone Continuum</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-stone-900 tracking-tight">
+                Our 11-Step Transformation Model
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-light">
+                Every trainee and participating household journeys through eleven disciplined milestones—from initial vulnerability identification to wealth generation and giving back:
+              </p>
+            </div>
+
+            {/* Step Selector Ribbon */}
+            <div className="p-2 bg-[#FAF4EB] rounded-2xl border border-[#F0E6D8] overflow-x-auto scrollbar-none">
+              <div className="flex items-center gap-1.5 min-w-max">
+                {TRANSFORMATION_STEPS.map((s, idx) => {
+                  const isActive = activeStep === idx;
+                  return (
+                    <button
+                      key={s.step}
+                      onClick={() => setActiveStep(idx)}
+                      className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                        isActive
+                          ? 'bg-[#0e3523] text-white shadow-sm font-bold ring-1 ring-emerald-700'
+                          : 'text-stone-700 hover:text-orange-600 hover:bg-white'
+                      }`}
+                    >
+                      <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
+                        isActive ? 'bg-amber-400 text-stone-950' : 'bg-stone-200 text-stone-700'
+                      }`}>
+                        {s.step}
+                      </span>
+                      <span>{s.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Step Showcase Card */}
+            <div className="bg-[#FAF4EB]/50 rounded-3xl border border-[#F0E6D8] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="space-y-4 max-w-2xl">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-mono font-bold text-orange-700 bg-orange-100 px-3 py-1 rounded-full border border-orange-200">
+                      Step {activeStepData.step} of 11
+                    </span>
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+                      {activeStepData.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
+                    {activeStepData.name}
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-stone-700 leading-relaxed font-light">
+                    {activeStepData.summary}
+                  </p>
+
+                  <div className="p-4 rounded-2xl bg-white border border-stone-200 flex items-start gap-3 shadow-xs">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="text-xs text-stone-800 leading-relaxed">
+                      <span className="font-bold text-emerald-800">Demonstrated Field Impact: </span>
+                      {activeStepData.impact}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stepper Navigator Controls */}
+                <div className="flex flex-col items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setActiveStep(prev => (prev > 0 ? prev - 1 : TRANSFORMATION_STEPS.length - 1))}
+                      className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                    >
+                      Previous Step
+                    </button>
+                    <button
+                      onClick={() => setActiveStep(prev => (prev < TRANSFORMATION_STEPS.length - 1 ? prev + 1 : 0))}
+                      className="px-4 py-2.5 rounded-xl bg-[#0e3523] hover:bg-[#154832] text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                    >
+                      <span>Next Step</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-amber-300" />
+                    </button>
+                  </div>
+
+                  <span className="text-[11px] font-mono text-stone-400">
+                    Click any milestone above to explore
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* 
+        ========================================================================
+        TAB 5: AGRICULTURAL PRODUCTION & DIAGNOSTIC LAB
+        ========================================================================
+      */}
+      {activeTab === 'production-lab' && (
+        <div className="space-y-12 animate-in fade-in duration-300">
+          
+          {/* Lab Services: Test Before You Treat */}
+          <section className="bg-[#0e3523] text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-emerald-800/60 space-y-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div className="max-w-3xl space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/20 text-amber-300 text-xs font-semibold border border-emerald-400/30">
+                  <TestTube className="w-3.5 h-3.5" />
+                  <span>Scientific Agronomic Foundation</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
+                  Test Before You Treat
+                </h2>
+                <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed font-light">
+                  The laboratory is intended to strengthen the farming sector by making appropriate agricultural testing more accessible and helping farmers make better decisions before losses become severe.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-black/40 border border-emerald-500/30 text-xs text-emerald-200 max-w-sm space-y-1">
+                <div className="font-bold text-amber-300 flex items-center gap-1.5 uppercase text-[11px] tracking-wider">
+                  <Info className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Phased Development Roadmap</span>
+                </div>
+                <p className="text-emerald-100/80 leading-relaxed text-[11px]">
+                  Facilities are developing progressively. Capabilities are labeled transparently below as Developing, Planned, or Future Capacity.
+                </p>
+              </div>
+            </div>
+
+            {/* Diagnostic Logic Loop */}
+            <div className="space-y-3 pt-2">
+              <div className="text-xs uppercase font-mono text-amber-300 font-bold tracking-wider">
+                Diagnostic Logic Loop:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center">
+                {[
+                  { step: 'PROBLEM', sub: 'Field Uncertainty', desc: 'Unexplained crop stunting or feed refusal.', color: 'border-red-400/40 bg-red-950/40 text-red-200' },
+                  { step: 'TEST', sub: 'Laboratory Analysis', desc: 'Sample collected & diagnostic assay executed.', color: 'border-amber-400/40 bg-amber-950/40 text-amber-200' },
+                  { step: 'RESULT', sub: 'Evidence-Based Data', desc: 'Precise quantitative metrics (pH, bacteria).', color: 'border-blue-400/40 bg-blue-950/40 text-blue-200' },
+                  { step: 'ACTION', sub: 'Professional Guidance', desc: 'Exact agronomic lime or biocontrol remedy.', color: 'border-emerald-400/40 bg-emerald-950/60 text-emerald-200' },
+                  { step: 'PROTECTION', sub: 'Avoid Avoidable Loss', desc: 'Preserves capital, ensures yields, and stabilizes income.', color: 'border-yellow-400/40 bg-yellow-950/40 text-yellow-200' },
+                ].map((flow, i) => (
+                  <div key={i} className={`p-4 rounded-2xl border ${flow.color} flex flex-col justify-between space-y-1.5`}>
+                    <div className="text-[10px] font-mono font-bold tracking-wider opacity-80">
+                      STAGE 0{i + 1}
+                    </div>
+                    <div className="text-base font-serif font-bold text-white">
+                      {flow.step}
+                    </div>
+                    <div className="text-xs font-semibold text-amber-200">
+                      {flow.sub}
+                    </div>
+                    <p className="text-[11px] text-stone-300 leading-tight">
+                      {flow.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Capabilities Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              {LAB_CAPABILITIES.map((cap, i) => (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl border border-emerald-800/80 bg-emerald-900/40 hover:border-amber-400/60 transition-all space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono text-emerald-300 font-bold">
+                        Cap #{i + 1}
+                      </span>
+                      <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${cap.statusColor}`}>
+                        {cap.status}
+                      </span>
+                    </div>
+                    <h4 className="font-serif font-bold text-base text-white">
+                      {cap.area}
+                    </h4>
+                    <p className="text-xs text-emerald-100/80 leading-relaxed font-light">
+                      {cap.desc}
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-emerald-800/60 text-[11px] text-amber-300">
+                    <span className="font-bold">Protection Factor: </span>
+                    {cap.importance}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* 10 Agricultural Production Sectors */}
+          <section className="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm space-y-6">
+            <div className="max-w-3xl space-y-2">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600">
+                <span className="w-2 h-2 rounded-full bg-orange-500" />
+                <span>Ten Production Sectors</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 tracking-tight">
+                Building a Productive Farming System
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Practical production provides commercial revenue for institutional sustainability and an immersive hands-on platform for training, youth apprenticeships, and starter-kit seed multiplication:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-2">
+              {PRODUCTION_SECTORS.map((sec, idx) => {
+                const Icon = sec.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-[#FAF4EB]/40 hover:bg-[#FAF4EB] transition-colors flex flex-col justify-between space-y-2 group"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-colors shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <h3 className="font-serif font-bold text-base text-stone-900">
+                            {sec.title}
+                          </h3>
+                        </div>
+                        <span className="text-[10px] font-mono font-semibold text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                          {sec.tag}
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-600 leading-relaxed font-light pl-10">
+                        {sec.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-stone-200/60 flex items-center justify-between text-[11px] text-stone-500 pl-10">
+                      <span>Demonstrated &amp; Multiplied</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+        </div>
+      )}
+
+      {/* 
+        ========================================================================
+        PARTNERSHIP & SUPPORT BANNER: Clean, Executive Theme
+        Text-only donate/support button with NO icons as requested
+        ========================================================================
+      */}
+      <section className="bg-[#0e3523] rounded-3xl p-8 sm:p-12 text-white shadow-xl text-center space-y-6 border border-emerald-800/50 relative overflow-hidden">
+        <div className="relative z-10 max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+            <span className="w-2 h-2 rounded-full bg-orange-500" />
+            <span>Institutional Collaboration</span>
+          </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white tracking-tight">
             Partner With the ACE Hub Today
           </h2>
-          <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed">
+          <p className="text-emerald-100/90 text-sm sm:text-base leading-relaxed font-light">
             Whether through agricultural equipment sponsorship, laboratory instrumentation, starter-kit seed funds, or expert mentorship, your involvement transforms lives across Uganda.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2">
+          {/* Text-only donate/support button (no icons) */}
           <button
             onClick={onOpenDonateModal}
-            className="px-6 py-3 bg-yellow-300 hover:bg-yellow-200 text-[#064E3B] font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-2"
+            className="px-7 py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-xs sm:text-sm rounded-full transition-all shadow-lg hover:shadow-orange-500/25 cursor-pointer active:scale-95"
           >
-            <HeartHandshake className="w-4 h-4 text-[#064E3B]" />
             <span>Support the ACE Hub</span>
           </button>
 
@@ -1279,13 +1228,14 @@ export const AceHubProgramme: React.FC<AceHubProgrammeProps> = ({
 
           <button
             onClick={() => handleDownloadPDF('starter-kit')}
-            className="px-5 py-3 bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/20 font-medium text-xs sm:text-sm rounded-xl transition-all cursor-pointer flex items-center gap-2"
+            className="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-emerald-100 border border-white/20 font-medium text-xs sm:text-sm rounded-full transition-all cursor-pointer flex items-center gap-2"
           >
-            <Download className="w-4 h-4 text-emerald-300" />
+            <Download className="w-4 h-4 text-amber-300" />
             <span>Download Starter-Kit Guidelines</span>
           </button>
         </div>
       </section>
+
     </div>
   );
 };

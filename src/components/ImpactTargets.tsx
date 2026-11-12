@@ -86,9 +86,9 @@ export const ImpactTargets: React.FC<ImpactTargetsProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-stone-200/80">
             {/* 1. Target */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div className="space-y-2 py-4 md:py-0 md:pr-6">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-700">
                 <span className="w-2 h-2 rounded-full bg-stone-600" />
                 <span>1. Target</span>
@@ -96,13 +96,13 @@ export const ImpactTargets: React.FC<ImpactTargetsProps> = ({
               <div className="text-xs font-semibold text-stone-900">
                 What IFHCFI intends to achieve
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
                 e.g., "Aim to provide sustainable farming starter kits to 300+ vulnerable families annually."
               </p>
             </div>
 
             {/* 2. Output */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div className="space-y-2 py-4 md:py-0 md:px-6">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
                 <span className="w-2 h-2 rounded-full bg-blue-600" />
                 <span>2. Output</span>
@@ -110,13 +110,13 @@ export const ImpactTargets: React.FC<ImpactTargetsProps> = ({
               <div className="text-xs font-semibold text-stone-900">
                 What activities were delivered
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
                 e.g., Number of seed trays germinated, seedling kits transported, training hours completed.
               </p>
             </div>
 
             {/* 3. Outcome */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div className="space-y-2 py-4 md:py-0 md:px-6">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
                 <span className="w-2 h-2 rounded-full bg-amber-600" />
                 <span>3. Outcome</span>
@@ -124,13 +124,13 @@ export const ImpactTargets: React.FC<ImpactTargetsProps> = ({
               <div className="text-xs font-semibold text-stone-900">
                 What changed for beneficiaries
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
                 e.g., Improved daily household vegetable nutrition, secondary income from surplus crop sales.
               </p>
             </div>
 
             {/* 4. Impact */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+            <div className="space-y-2 py-4 md:py-0 md:pl-6">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
                 <span className="w-2 h-2 rounded-full bg-[#164E33]" />
                 <span>4. Impact</span>
@@ -138,7 +138,7 @@ export const ImpactTargets: React.FC<ImpactTargetsProps> = ({
               <div className="text-xs font-semibold text-stone-900">
                 Long-term verifiable transformation
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed font-light">
                 e.g., Sustained exit from extreme poverty, zero recidivism among ex-prisoners, autonomous rural churches.
               </p>
             </div>

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "grant-1793301430988",
+    "requestId": "req-1793301418555-9715",
+    "documentId": "gov-doc-001",
+    "documentVersion": "2.1",
+    "tokenHash": "32218517d9238ed5e7b2734a6c1b1b70836a82b7b34108180223ab411300d841",
+    "verificationCodeHash": "b6ff48086f0c247e5dccae9f5cbe63c3a80d7b892ed865c3fb364941bb44fa58",
+    "approvedRequesterEmail": "levidynamic43@gmail.com",
+    "issuedTimestamp": "2026-10-29T19:17:10.988Z",
+    "expiresAt": "2026-10-30T19:17:10.988Z",
+    "isRevoked": true,
+    "accessCount": 1,
+    "lastAccessTimestamp": "2026-10-29T19:17:37.380Z",
+    "revocationTimestamp": "2026-10-29T19:17:42.348Z",
+    "revocationReason": "Testing immediate security revocation"
+  }
+]

@@ -59,6 +59,62 @@ export const OFFICIAL_REGISTRATION = {
   status: 'Officially Registered & Licensed',
 } as const;
 
+/**
+ * Official Constitutional Statements & Proposed Core Values
+ * Sourced directly from the IFHCFI Constitution
+ */
+export const OFFICIAL_MISSION = 
+  "Empowering vulnerable communities, poor populations (e.g youth, women, families, prisoners, ex-prisoners) through faith, education, agriculture, and compassion for transformation.";
+
+export const OFFICIAL_VISION = 
+  "To see transformed communities that are economically, socially, and spiritually nourished, with individuals empowered through sustainable farming and faith-driven prosperity.";
+
+export const OFFICIAL_MOTTO = 
+  "Putting faith in action hope in harvest";
+
+export const OFFICIAL_TAGLINE = 
+  "Sowing seeds for a brighter future, reaping a sustainable growth.";
+
+export interface ProposedCoreValue {
+  id: string;
+  name: string;
+  description: string;
+  iconName?: string;
+}
+
+export const PROPOSED_CORE_VALUES: ProposedCoreValue[] = [
+  {
+    id: 'faith',
+    name: 'Faith',
+    description: 'Putting Christian faith and Gospel principles into practical community service.',
+    iconName: 'Cross',
+  },
+  {
+    id: 'compassion',
+    name: 'Compassion',
+    description: 'Serving vulnerable people and disadvantaged communities with care and dignity.',
+    iconName: 'Heart',
+  },
+  {
+    id: 'education-empowerment',
+    name: 'Education and Empowerment',
+    description: 'Building knowledge, practical skills and opportunities for people to become self-reliant.',
+    iconName: 'GraduationCap',
+  },
+  {
+    id: 'sustainable-agriculture',
+    name: 'Sustainable Agriculture',
+    description: 'Promoting sustainable farming, food security and long-term community development.',
+    iconName: 'Sprout',
+  },
+  {
+    id: 'community-development-inclusion',
+    name: 'Community Development and Inclusion',
+    description: 'Supporting marginalised groups and creating opportunities for social and economic transformation.',
+    iconName: 'Users',
+  },
+];
+
 export const FINANCIAL_TARGETS = {
   projectedTotalCostUSD: 3000000,
   projectedTotalCostUGX: 11250000000,

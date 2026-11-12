@@ -1,0 +1,102 @@
+[
+  {
+    "id": "audit-1793301501868-i0nng",
+    "timestamp": "2026-10-29T19:18:21.868Z",
+    "actor": "Administrator",
+    "action": "DOCUMENT_UPLOADED",
+    "targetType": "Document",
+    "targetId": "gov-doc-1793301501866",
+    "details": "Uploaded new governance document \"IFHCFI Carbon Credit & Agroforestry Standard (2026)\" (IFHCFI_Agroforestry_Standard_2026.pdf, 0 KB) with status: Published",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301488910-dzs1l",
+    "timestamp": "2026-10-29T19:18:08.910Z",
+    "actor": "Administrator",
+    "action": "REQUEST_REJECTED",
+    "targetType": "Request",
+    "targetId": "req-1793301479827-1474",
+    "details": "Rejected access request IFH-DOC-REQ-1474 for levidynamic43@gmail.com.",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301479828-cufcw",
+    "timestamp": "2026-10-29T19:17:59.828Z",
+    "actor": "Pastor Levi Dynamic",
+    "action": "REQUEST_SUBMITTED",
+    "targetType": "Request",
+    "targetId": "req-1793301479827-1474",
+    "details": "Submitted access request IFH-DOC-REQ-1474 for \"Uganda NGO Bureau Registration Certificate & Operating Permit\". Email: levidynamic43@gmail.com",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301462348-isw5i",
+    "timestamp": "2026-10-29T19:17:42.348Z",
+    "actor": "Administrator",
+    "action": "LINK_REVOKED",
+    "targetType": "Request",
+    "targetId": "req-1793301418555-9715",
+    "details": "Revoked active access link for request IFH-DOC-REQ-9715. Reason: Testing immediate security revocation",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301457380-vohyd",
+    "timestamp": "2026-10-29T19:17:37.380Z",
+    "actor": "levidynamic43@gmail.com",
+    "action": "DOCUMENT_DOWNLOADED",
+    "targetType": "Document",
+    "targetId": "gov-doc-001",
+    "details": "Downloaded \"IFHCFI Constitution & Bylaws (2026 Edition)\" (v2.1). Total downloads for grant: 1",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301452829-8e8r1",
+    "timestamp": "2026-10-29T19:17:32.829Z",
+    "actor": "levidynamic43@gmail.com",
+    "action": "IDENTITY_VERIFIED",
+    "targetType": "Grant",
+    "targetId": "grant-1793301430988",
+    "details": "Requester levidynamic43@gmail.com successfully verified identity.",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301447156-pbp1u",
+    "timestamp": "2026-10-29T19:17:27.156Z",
+    "actor": "levidynamic43@gmail.com",
+    "action": "VERIFICATION_FAILED",
+    "targetType": "Grant",
+    "targetId": "grant-1793301430988",
+    "details": "Incorrect verification code attempt for grant grant-1793301430988",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301430990-t4yu8",
+    "timestamp": "2026-10-29T19:17:10.990Z",
+    "actor": "Administrator",
+    "action": "LINK_ISSUED",
+    "targetType": "Grant",
+    "targetId": "grant-1793301430988",
+    "details": "Issued 24-hour secure link for request IFH-DOC-REQ-9715 to levidynamic43@gmail.com. Expires at: 2026-10-30T19:17:10.988Z",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301418556-l8geg",
+    "timestamp": "2026-10-29T19:16:58.556Z",
+    "actor": "Pastor Levi Dynamic",
+    "action": "REQUEST_SUBMITTED",
+    "targetType": "Request",
+    "targetId": "req-1793301418555-9715",
+    "details": "Submitted access request IFH-DOC-REQ-9715 for \"IFHCFI Constitution & Bylaws (2026 Edition)\". Email: levidynamic43@gmail.com",
+    "ipAddress": "internal"
+  },
+  {
+    "id": "audit-1793301410682-cvfn4",
+    "timestamp": "2026-10-29T19:16:50.682Z",
+    "actor": "System Initialization",
+    "action": "SEED_DOCUMENTS",
+    "targetType": "Document",
+    "targetId": "all",
+    "details": "Initialized 5 published statutory governance documents with secure private PDF storage.",
+    "ipAddress": "internal"
+  }
+]

@@ -176,7 +176,7 @@ export const TestBeforeYouTreatPage: React.FC<TestBeforeYouTreatPageProps> = ({
       {/* ==================================================
           1. HERO SECTION - SCIENTIFIC & DIGNIFIED
           ================================================== */}
-      <section className="relative w-full overflow-hidden text-white bg-emerald-950 py-16 sm:py-20 lg:py-24 border-b border-emerald-900/60">
+      <section className="relative w-full overflow-hidden text-white bg-[#0e3523] py-8 sm:py-10 lg:py-12 border-b border-emerald-950">
         {/* Background Image & Scrim */}
         <div className="absolute inset-0 z-0">
           <img
@@ -184,11 +184,11 @@ export const TestBeforeYouTreatPage: React.FC<TestBeforeYouTreatPageProps> = ({
             alt="Agricultural testing laboratory and climate-smart dome farm in Uganda"
             className="w-full h-full object-cover object-center filter brightness-[0.4] contrast-[1.1]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/90 to-emerald-900/70" />
-          <div className="absolute inset-0 bg-stone-950/20 backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e3523]/95 via-[#0e3523]/85 to-[#0e3523]/70" />
+          <div className="absolute inset-0 bg-[#0e3523]/30 backdrop-blur-[1px]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Breadcrumb Navigation */}
           <div className="flex items-center gap-2 text-xs text-emerald-200/80 font-medium">
             <button

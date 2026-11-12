@@ -68,9 +68,16 @@ import { AdminGalleryManager } from './admin/AdminGalleryManager';
 import { AdminEventsAndStories } from './admin/AdminEventsAndStories';
 import { AdminMessagesManager } from './admin/AdminMessagesManager';
 import { AdminSettingsBackup } from './admin/AdminSettingsBackup';
+import { AdminGovernanceDocuments } from './admin/AdminGovernanceDocuments';
+import { AdminDocumentRequests } from './admin/AdminDocumentRequests';
+import { AdminGovernanceAuditAndEmailLogs } from './admin/AdminGovernanceAuditAndEmailLogs';
+import { fetchAdminRequests } from '../services/governanceApi';
 
 export type AdminActiveModule =
   | 'overview'
+  | 'governance-docs'
+  | 'document-requests'
+  | 'governance-audit'
   | 'programmes'
   | 'updates'
   | 'gallery'
@@ -137,6 +144,19 @@ export const OperationsPortal: React.FC<OperationsPortalProps> = ({
       window.removeEventListener('ifhcfi_activity_updated', refreshAll);
     };
   }, []);
+
+  // Governance and Document Access Requests state
+  const [docFilterForRequests, setDocFilterForRequests] = useState<string>('All');
+  const [pendingRequestsCount, setPendingRequestsCount] = useState<number>(0);
+
+  useEffect(() => {
+    fetchAdminRequests('1234')
+      .then((reqs) => {
+        const pending = reqs.filter(r => r.status === 'Pending' || r.status === 'Under Review').length;
+        setPendingRequestsCount(pending);
+      })
+      .catch(() => {});
+  }, [activeModule]);
 
   // Dynamic state for Beneficiaries
   const [beneficiaries, setBeneficiaries] = useState<BeneficiaryRecord[]>(INITIAL_BENEFICIARIES);
@@ -386,6 +406,55 @@ export const OperationsPortal: React.FC<OperationsPortalProps> = ({
                 {messages.length}
               </span>
             )}
+          </button>
+
+          <span className="w-px h-5 bg-stone-300 mx-1 shrink-0" />
+
+          {/* Governance Documents */}
+          <button
+            onClick={() => setActiveModule('governance-docs')}
+            className={`px-3 py-2 rounded-lg whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+              activeModule === 'governance-docs'
+                ? 'bg-[#164E33] text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span>07. Governance Documents</span>
+          </button>
+
+          {/* Document Access Requests */}
+          <button
+            onClick={() => {
+              setDocFilterForRequests('All');
+              setActiveModule('document-requests');
+            }}
+            className={`px-3 py-2 rounded-lg whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+              activeModule === 'document-requests'
+                ? 'bg-[#164E33] text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+            }`}
+          >
+            <Lock className="w-3.5 h-3.5 text-amber-500" />
+            <span>08. Access Requests</span>
+            {pendingRequestsCount > 0 ? (
+              <span className="font-mono bg-red-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                {pendingRequestsCount}
+              </span>
+            ) : null}
+          </button>
+
+          {/* Governance Audit & Email Logs */}
+          <button
+            onClick={() => setActiveModule('governance-audit')}
+            className={`px-3 py-2 rounded-lg whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+              activeModule === 'governance-audit'
+                ? 'bg-[#164E33] text-white shadow-xs'
+                : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+            }`}
+          >
+            <Mail className="w-3.5 h-3.5 text-blue-600" />
+            <span>09. Audit &amp; Email Logs</span>
           </button>
 
           <span className="w-px h-5 bg-stone-300 mx-1 shrink-0" />
@@ -1098,6 +1167,30 @@ export const OperationsPortal: React.FC<OperationsPortalProps> = ({
             setMessages(getContactMessages());
             setActivities(getActivityLog());
           }} />
+        )}
+
+        {/* Module: Governance Documents */}
+        {activeModule === 'governance-docs' && (
+          <AdminGovernanceDocuments
+            adminKey="1234"
+            onViewRequestsForDoc={(docId) => {
+              setDocFilterForRequests(docId);
+              setActiveModule('document-requests');
+            }}
+          />
+        )}
+
+        {/* Module: Document Access Requests */}
+        {activeModule === 'document-requests' && (
+          <AdminDocumentRequests
+            adminKey="1234"
+            initialDocumentFilter={docFilterForRequests}
+          />
+        )}
+
+        {/* Module: Governance Audit & Email Logs */}
+        {activeModule === 'governance-audit' && (
+          <AdminGovernanceAuditAndEmailLogs adminKey="1234" />
         )}
       </main>
 

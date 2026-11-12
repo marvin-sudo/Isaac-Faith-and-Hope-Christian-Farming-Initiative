@@ -18,6 +18,7 @@ interface FooterProps {
   onOpenDonateModal: () => void;
   onSelectNav: (tab: string) => void;
   onOpenOperationsPortal?: () => void;
+  hideNewsletterBanner?: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -25,6 +26,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenDonateModal,
   onSelectNav,
   onOpenOperationsPortal,
+  hideNewsletterBanner = false,
 }) => {
   const logoClicksRef = useRef<number[]>([]);
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -63,15 +65,16 @@ export const Footer: React.FC<FooterProps> = ({
           Reference Design Newsletter & Engagement Strip:
           Curved dark container with warm orange CTA button
         */}
-        <div className="bg-[#123826] border border-emerald-800/60 rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 mb-14 shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7 space-y-2">
-              <span className="text-orange-400 font-mono text-xs uppercase tracking-wider font-bold">
-                Stay Informed &amp; Connected
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
-                Partner with IFHCFI in Transforming Lives Across Uganda
-              </h3>
+        {!hideNewsletterBanner && (
+          <div className="bg-[#123826] border border-emerald-800/60 rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 mb-14 shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-2">
+                <span className="text-orange-400 font-mono text-xs uppercase tracking-wider font-bold">
+                  Stay Informed &amp; Connected
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-tight">
+                  Partner with IFHCFI in Transforming Lives Across Uganda
+                </h3>
               <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed max-w-xl">
                 Receive quarterly ministry field reports, verified agricultural harvest metrics, and restorative justice progress updates.
               </p>
@@ -105,6 +108,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
         </div>
+        )}
 
         {/* Multi-column Core Navigation & Mandate */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-emerald-900/60">
@@ -124,6 +128,9 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-md">
               <strong className="text-white">Isaac Faith and Hope Christian Farming Initiative</strong> is an indigenous, faith-based Ugandan NGO empowering vulnerable populations through sustainable agriculture, practical vocational skills, prison rehabilitation, and community transformation.
             </p>
+            <div className="text-xs text-amber-300 font-serif italic pt-1">
+              Motto: &ldquo;Putting faith in action hope in harvest&rdquo;
+            </div>
 
             {/* Social Media Handles */}
             <div className="pt-2 space-y-2.5">
@@ -306,14 +313,6 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-orange-300 transition-colors cursor-pointer text-left"
                 >
                   Annual Targets &amp; Monitoring
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onSelectNav('fact-sheet')}
-                  className="hover:text-orange-300 transition-colors cursor-pointer text-left font-semibold text-amber-300"
-                >
-                  Fact Sheet &amp; PDF Library
                 </button>
               </li>
             </ul>

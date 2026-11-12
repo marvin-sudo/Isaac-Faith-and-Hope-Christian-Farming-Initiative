@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { DocumentGeneratorModal } from './components/DocumentGeneratorModal';
 import { OperationsPortal } from './components/OperationsPortal';
 import { OperationsLoginModal } from './components/OperationsLoginModal';
+import { DocumentAccessViewerModal } from './components/DocumentAccessViewerModal';
 
 // Dedicated Page Views
 import { HomePage } from './pages/HomePage';
@@ -26,8 +27,8 @@ import { ProgrammeDetailPage } from './pages/ProgrammeDetailPage';
 import { ReintegrationPage } from './pages/ReintegrationPage';
 import { TestBeforeYouTreatPage } from './pages/TestBeforeYouTreatPage';
 import { ImpactPage } from './pages/ImpactPage';
-import { FactSheetPage } from './pages/FactSheetPage';
 import { GetInvolvedPage } from './pages/GetInvolvedPage';
+import { GovernanceDocumentsPage } from './pages/GovernanceDocumentsPage';
 
 // Admin Store Access
 import { getAdminProgrammes, AdminProgramme } from './data/adminStore';
@@ -41,6 +42,7 @@ export type PageId =
   | 'founder'
   | 'volunteers'
   | 'ministry-profile'
+  | 'governance-documents'
   | 'ace-hub'
   | 'combat-center' 
   | 'programmes' 
@@ -49,7 +51,6 @@ export type PageId =
   | 'programme-detail'
   | 'reintegration' 
   | 'impact' 
-  | 'fact-sheet' 
   | 'get-involved';
 
 interface RouteParseResult {
@@ -78,6 +79,16 @@ function parseRoute(hash: string): RouteParseResult {
   }
   if (clean === 'ministry-profile' || clean === 'ministry' || clean === 'profile') {
     return { page: 'ministry-profile' };
+  }
+  if (
+    clean === 'governance-documents' || 
+    clean === 'governance' || 
+    clean === 'legal-documents' || 
+    clean === 'documents' ||
+    clean === 'legal' ||
+    clean === 'constitution'
+  ) {
+    return { page: 'governance-documents' };
   }
   if (clean === 'starter-kits' || clean === 'starter-kit' || clean === 'agricultural-starter-kits' || clean === 'farmer-starter-kits' || clean === 'kits') {
     return { page: 'starter-kits' };
@@ -110,6 +121,7 @@ function parseRoute(hash: string): RouteParseResult {
     'founder',
     'volunteers',
     'ministry-profile',
+    'governance-documents',
     'ace-hub',
     'combat-center',
     'programmes',
@@ -117,7 +129,6 @@ function parseRoute(hash: string): RouteParseResult {
     'test-before-you-treat',
     'reintegration',
     'impact',
-    'fact-sheet',
     'get-involved',
   ];
   if (validPages.includes(clean as PageId)) {
@@ -145,9 +156,41 @@ export default function App() {
   const [showOpsLoginModal, setShowOpsLoginModal] = useState<boolean>(false);
   const [isOpsAuthenticated, setIsOpsAuthenticated] = useState<boolean>(false);
 
-  // Sync hash routing on window back/forward events
+  // Secure document access token state for direct access link links
+  const [docAccessToken, setDocAccessToken] = useState<string | null>(null);
+  const [docAccessRef, setDocAccessRef] = useState<string | null>(null);
+  const [showDocAccessModal, setShowDocAccessModal] = useState<boolean>(false);
+
+  // Sync hash routing and inspect token links on window back/forward events
   useEffect(() => {
-    const handleHashChange = () => {
+    const handleUrlChange = () => {
+      if (typeof window === 'undefined') return;
+      const hash = window.location.hash;
+      const search = window.location.search;
+
+      // Check if hash or search query contains document access token
+      if (hash.includes('document-access') || hash.includes('token=') || search.includes('token=')) {
+        let token: string | null = null;
+        let ref: string | null = null;
+
+        if (hash.includes('token=')) {
+          const queryPart = hash.includes('?') ? hash.split('?')[1] : hash.replace(/^#/, '');
+          const params = new URLSearchParams(queryPart);
+          token = params.get('token');
+          ref = params.get('ref');
+        } else if (search.includes('token=')) {
+          const params = new URLSearchParams(search);
+          token = params.get('token');
+          ref = params.get('ref');
+        }
+
+        if (token) {
+          setDocAccessToken(token);
+          setDocAccessRef(ref);
+          setShowDocAccessModal(true);
+        }
+      }
+
       const route = parseRoute(window.location.hash);
       setCurrentPage(route.page);
       setSelectedProgrammeId(route.programmeId || null);
@@ -155,8 +198,9 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    handleUrlChange();
+    window.addEventListener('hashchange', handleUrlChange);
+    return () => window.removeEventListener('hashchange', handleUrlChange);
   }, []);
 
   // Initialize premium scroll-reveal observer across all pages
@@ -278,6 +322,13 @@ export default function App() {
               />
             )}
 
+            {currentPage === 'governance-documents' && (
+              <GovernanceDocumentsPage
+                onNavigate={navigateTo}
+                onOpenDocModal={() => setShowDocModal(true)}
+              />
+            )}
+
             {(currentPage === 'ace-hub' || currentPage === 'combat-center') && (
               <AceHubPage
                 onNavigate={navigateTo}
@@ -336,12 +387,6 @@ export default function App() {
               />
             )}
 
-            {currentPage === 'fact-sheet' && (
-              <FactSheetPage
-                onNavigate={navigateTo}
-              />
-            )}
-
             {currentPage === 'get-involved' && (
               <GetInvolvedPage
                 onNavigate={navigateTo}
@@ -365,12 +410,25 @@ export default function App() {
         onSuccess={handleOpsLoginSuccess}
       />
 
+      {/* Secure 24-Hour Document Access Link Viewer Modal */}
+      <DocumentAccessViewerModal
+        isOpen={showDocAccessModal}
+        token={docAccessToken}
+        referenceNumber={docAccessRef}
+        onClose={() => {
+          setShowDocAccessModal(false);
+          setDocAccessToken(null);
+          setDocAccessRef(null);
+        }}
+      />
+
       {/* Institutional Footer */}
       <Footer
         onOpenDocModal={() => setShowDocModal(true)}
         onOpenDonateModal={() => navigateTo('get-involved')}
         onSelectNav={navigateTo}
         onOpenOperationsPortal={handleOpenOperationsPortal}
+        hideNewsletterBanner={currentPage === 'who-we-are'}
       />
     </div>
   );
