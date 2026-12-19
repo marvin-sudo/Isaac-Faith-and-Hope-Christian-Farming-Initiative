@@ -242,33 +242,40 @@ export const Navbar: React.FC<NavbarProps> = ({
               : 'bg-gradient-to-r from-[#ea580c] via-[#f05a22] to-[#f97316] text-white shadow-lg shadow-orange-950/20 rounded-2xl lg:rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3'
           }`}
         >
-          {/* Brand Logo - 3 consecutive clicks access the staff/admin sign-in page */}
-          <div className="flex items-center shrink-0">
+          {/* Brand Logo & Full Name - 3 consecutive clicks access the staff/admin sign-in page */}
+          <div className="flex items-center min-w-0">
             <a
               href="#home"
               onClick={handleLogoClick}
-              className="flex items-center group cursor-pointer select-none py-0.5"
-              aria-label="Home"
-              title="IFHCFI Homepage"
+              className="flex items-center gap-2 sm:gap-3 group cursor-pointer select-none py-0.5 min-w-0"
+              aria-label="Isaac Faith And Hope Christian Farming Initiative - Home"
+              title="Isaac Faith And Hope Christian Farming Initiative (IFHCFI)"
             >
-              <div className="bg-white/95 px-3 py-1 rounded-full shadow-xs flex items-center group-hover:bg-white transition-all">
+              <div className="bg-white/95 px-2.5 sm:px-3 py-1 rounded-full shadow-xs flex items-center shrink-0 group-hover:bg-white transition-all">
                 <img
                   src="https://i.postimg.cc/LXQmgcGV/ifhcfi-modern-logo-hand-defined-(1).png"
-                  alt="Isaac Faith and Hope Christian Farming Initiative"
+                  alt="Isaac Faith And Hope Christian Farming Initiative"
                   referrerPolicy="no-referrer"
-                  className="h-9 sm:h-11 w-auto max-w-[180px] sm:max-w-[220px] object-contain transition-transform group-hover:scale-105 active:scale-95"
+                  className="h-8 sm:h-10 w-auto max-w-[140px] sm:max-w-[160px] object-contain transition-transform group-hover:scale-105 active:scale-95"
                 />
               </div>
+              <span className="flex flex-col leading-[1.15] text-white min-w-0">
+                <span className="font-serif font-bold text-[11px] sm:text-[12.5px] lg:text-[12px] xl:text-[14px] tracking-tight sm:whitespace-nowrap drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">
+                  Isaac Faith And Hope
+                </span>
+                <span className="font-serif font-bold text-[10px] sm:text-[11.5px] lg:text-[11px] xl:text-[13px] tracking-tight text-amber-50 sm:whitespace-nowrap drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">
+                  Christian Farming Initiative
+                </span>
+              </span>
             </a>
           </div>
 
           {/* 
             Desktop Navigation Links:
-            Font size noticeably increased to text-sm lg:text-[15px] font-semibold text-white
-            for high clarity and visibility on desktop site
+            Font size tuned for high clarity and balanced fit alongside the full NGO name
           */}
           {viewMode === 'public' ? (
-            <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm xl:text-[15px] font-semibold text-white tracking-wide">
+            <nav className="hidden lg:flex items-center gap-2 xl:gap-4 text-[13px] xl:text-[14.5px] font-semibold text-white tracking-wide shrink-0">
               {/* Home */}
               <button
                 onClick={() => handleNavClick('home')}
@@ -435,7 +442,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           {/* Right Action Cluster: Tablet Donate Button + Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className={`flex items-center gap-2 sm:gap-3 shrink-0 ${viewMode === 'public' ? 'lg:hidden' : ''}`}>
             {viewMode === 'operations' && (
               <button
                 onClick={() => setViewMode('public')}

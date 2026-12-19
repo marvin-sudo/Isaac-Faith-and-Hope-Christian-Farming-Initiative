@@ -85,6 +85,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt: 'Wakiso District Local Government',
                 },
                 {
+                  name: 'Herbert Amanya Ministry',
+                  src: 'https://i.postimg.cc/Z0tn84yq/image.png',
+                  alt: 'Herbert Amanya Ministry',
+                },
+                {
                   name: 'Ministry of Internal Affairs',
                   src: 'https://i.postimg.cc/28v815S7/images-(1).png',
                   alt: 'Ministry of Internal Affairs Republic of Uganda',
@@ -98,6 +103,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   name: 'Wakiso District Local Government',
                   src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
                   alt: 'Wakiso District Local Government',
+                },
+                {
+                  name: 'Herbert Amanya Ministry',
+                  src: 'https://i.postimg.cc/Z0tn84yq/image.png',
+                  alt: 'Herbert Amanya Ministry',
                 },
               ].map((logo, idx) => (
                 <div
@@ -137,6 +147,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt: 'Wakiso District Local Government',
                 },
                 {
+                  name: 'Herbert Amanya Ministry',
+                  src: 'https://i.postimg.cc/Z0tn84yq/image.png',
+                  alt: 'Herbert Amanya Ministry',
+                },
+                {
                   name: 'Ministry of Internal Affairs',
                   src: 'https://i.postimg.cc/28v815S7/images-(1).png',
                   alt: 'Ministry of Internal Affairs Republic of Uganda',
@@ -150,6 +165,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   name: 'Wakiso District Local Government',
                   src: 'https://i.postimg.cc/50Tb0ccS/images.jpg',
                   alt: 'Wakiso District Local Government',
+                },
+                {
+                  name: 'Herbert Amanya Ministry',
+                  src: 'https://i.postimg.cc/Z0tn84yq/image.png',
+                  alt: 'Herbert Amanya Ministry',
                 },
               ].map((logo, idx) => (
                 <div

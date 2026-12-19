@@ -30,7 +30,18 @@ import {
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const portArgIdx = process.argv.indexOf('--port');
+const cliPort =
+  portArgIdx !== -1 && process.argv[portArgIdx + 1]
+    ? parseInt(process.argv[portArgIdx + 1], 10)
+    : NaN;
+const PORT = !Number.isNaN(cliPort)
+  ? cliPort
+  : process.env.NGINX_PORT && process.env.PORT === process.env.NGINX_PORT
+    ? parseInt(process.env.DEFAULT_APP_PORT || '3000', 10)
+    : process.env.PORT
+      ? parseInt(process.env.PORT, 10)
+      : 3000;
 const ADMIN_PASSWORD = process.env.VITE_ADMIN_PASSWORD || '1234';
 
 // Initialize data directories, seed documents, and settings
@@ -1123,14 +1134,20 @@ app.put('/api/governance/admin/settings', requireAdmin, (req: Request, res: Resp
 
 async function startServer() {
   const isProduction = process.env.NODE_ENV === 'production';
+  let viteServer: { close: () => Promise<void> } | null = null;
 
   if (!isProduction) {
     // Development mode: dynamically import Vite and mount middlewares
     const { createServer } = await import('vite');
+    const disableHmr = process.env.DISABLE_HMR === 'true';
     const vite = await createServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ...(disableHmr ? { ws: false } : {}),
+      },
       appType: 'spa'
     });
+    viteServer = vite;
     app.use(vite.middlewares);
   } else {
     // Production mode: serve built assets from dist
@@ -1141,10 +1158,21 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const httpServer = app.listen(PORT, '0.0.0.0', () => {
     console.log(`[IFHCFI Server] Running on http://localhost:${PORT} (${isProduction ? 'production' : 'development'})`);
     console.log(`[IFHCFI Governance] Admin Notification Email: ${getSettings().adminNotificationEmail}`);
   });
+
+  const shutdown = async () => {
+    httpServer.close();
+    if (viteServer) {
+      await viteServer.close().catch(() => {});
+    }
+    process.exit(0);
+  };
+
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
 
 startServer().catch((err) => {
